@@ -64,10 +64,15 @@ Pendiente: Comprobar en el navegador reclutar, retirar, roles requeridos y estad
 
 ## Módulo 3 · Spread y rest
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Actualizar equipos sin mutar el estado, limitar el reclutamiento a cuatro héroes distintos, agregar créditos mediante rest e incluir una prueba que detecte mutaciones accidentales.
+
+Archivo y símbolo: `packages/dominio/reclutar.ts` (`reclutar`, `sumarCreditos`), `labs/vite/src/App.tsx` (`manejarReclutamiento`, `setEquipo`, contador y avisos de reclutamiento) y `tests/dominio/reclutar.test.mjs`. El botón Reclutar usa la función de dominio y el coste total se calcula con `sumarCreditos(...equipo.map(heroe => heroe.coste))`.
+
+Prueba o captura: Sobre una copia local del módulo y las pruebas, `node --experimental-strip-types --test tests/dominio/reclutar.test.mjs` con Node v22.16.0 dio 6 aprobadas y 0 fallidas: inmutabilidad mediante Object.freeze, duplicados por ID, cuarto integrante permitido, quinto rechazado, suma 20 + 30 + 40 = 90 y suma vacía = 0. `tsc --noEmit --strict --target ES2020 packages/dominio/reclutar.ts` con TypeScript 5.8.3 terminó sin errores. No se ejecutó el editor docente ni se verificó la interfaz real.
+
+Qué aprendí: spread crea un array nuevo cuando se admite un héroe, mientras rest agrupa argumentos de longitud variable para reduce. Devolver la referencia original cuando se rechaza un reclutamiento evita cambios innecesarios del estado. Se decidió mostrar avisos de duplicado y límite en la interfaz y mantener la validación definitiva en la función de dominio. Commits: `3aaae5f4103ef96f8b0fcf455fea25be13b19ba0` (funciones), `2e3e5c3a5f9acf2c18ab228f9ba46382a6d88628` (pruebas), `d457e18dcbab1d35854bf06102155e24978e92a5` (integración).
+
+Pendiente: Comprobar en el navegador el reclutamiento, los avisos y la suma de créditos; ejecutar `npm run typecheck` y `npm run build` del proyecto completo y registrar los resultados reales.
 
 ## Módulo 3 · JavaScript moderno
 

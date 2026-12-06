@@ -40,10 +40,15 @@ Pendiente: Ejecutar `npm install --package-lock-only` para completar y comprobar
 
 ## Módulo 3 · Funciones flecha y anónimas
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Implementar un filtro por nombre sin distinguir mayúsculas, utilizar callbacks de filtros y eventos e identificar una decisión sobre cierre léxico o `this`.
+
+Archivo y símbolo: `packages/dominio/filtrar.ts` (`filtrarHeroes`), `labs/vite/src/App.tsx` (estado `busqueda`, `heroesFiltrados`, callback `onChange`) y `tests/dominio/filtrar.test.mjs`. El campo Buscar héroe por nombre controla el catálogo, el contador y el mensaje de resultados vacíos.
+
+Prueba o captura: Se ejecutó `node --experimental-strip-types --test tests/dominio/filtrar.test.mjs` sobre una copia local de la implementación y las pruebas, con Node v22.16.0: 5 pruebas aprobadas, 0 fallidas (BRUMA, búsqueda vacía, nombre inexistente, espacios y coincidencias parciales, catálogo original sin mutación). También se ejecutó `tsc --noEmit --strict --target ES2020 packages/dominio/filtrar.ts` con TypeScript 5.8.3 sin errores. La comprobación visual y el build completo no se ejecutaron; Git no pudo resolver github.com desde el entorno local.
+
+Qué aprendí: `filter` recibe un callback que captura la constante `busqueda` mediante cierre léxico. Las funciones flecha no crean su propio `this`; aquí no se necesita contexto de objeto. Se normaliza el texto una sola vez y se usa `includes` para admitir coincidencias parciales sin mutar el catálogo. En React, el callback `onChange` actualiza el estado y el catálogo se deriva de él. Commits: `c0ec6523529a04f5d1276a8019eeb84ee2d86f94` (filtro), `92d25373019c30a9226662dd94f98baf0992ff20` (pruebas), `e05d077f3501d47f7e3b4a2a3109767009348ac9` (integración).
+
+Pendiente: Comprobar la búsqueda en el navegador con `npm run dev`, ejecutar `npm run typecheck` y `npm run build` del proyecto completo y registrar resultados. No se ejecutó el editor de pruebas de la guía docente; las cinco pruebas se realizaron con Node.
 
 ## Módulo 3 · Recorrer arrays y objetos
 

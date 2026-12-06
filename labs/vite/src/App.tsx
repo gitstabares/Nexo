@@ -5,6 +5,7 @@ import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { validarCatalogo } from "../../../packages/dominio/catalogo";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
+import { reclutar, sumarCreditos } from "../../../packages/dominio/reclutar";
 import { catalogoInvalido, catalogoValido } from "./fixtures/catalogo";
 
 export function App() {
@@ -12,6 +13,7 @@ export function App() {
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null);
   const [equipo, setEquipo] = useState<Heroe[]>([]);
   const [rolesRequeridos, setRolesRequeridos] = useState<string[]>([]);
+  const [avisoReclutamiento, setAvisoReclutamiento] = useState("");
   const [busqueda, setBusqueda] = useState("");
   const [intento, setIntento] = useState(0);
   useEffect(() => {
@@ -39,9 +41,18 @@ export function App() {
   const rolesDisponibles = carga.estado === "listo" ? [...new Set(carga.datos.map(heroe => heroe.rol))] : [];
   const cumpleRoles = rolesRequeridos.every(rol => equipo.some(heroe => heroe.rol === rol));
 
-  function reclutar(heroe: Heroe) {
+  function manejarReclutamiento(heroe: Heroe) {
+    if (equipo.some(miembro => miembro.id === heroe.id)) {
+      setAvisoReclutamiento("Este héroe ya pertenece al equipo.");
+      return;
+    }
+    if (equipo.length >= 4) {
+      setAvisoReclutamiento("El equipo está completo: máximo 4 héroes.");
+      return;
+    }
     setSeleccionado(heroe);
-    setEquipo(actual => actual.find(miembro => miembro.id === heroe.id) ? actual : [...actual, heroe]);
+    setEquipo(actual => reclutar(actual, heroe));
+    setAvisoReclutamiento("");
   }
 
   return <main>
@@ -54,9 +65,11 @@ export function App() {
       <p role="status">{seleccionado ? `Héroe seleccionado: ${seleccionado.nombre}` : "Ningún héroe seleccionado"}</p>
       <section aria-labelledby="titulo-equipo">
         <h2 id="titulo-equipo">Mi equipo</h2>
-        <p>Coste total: {resumen.coste} créditos · Potencia: {resumen.potencia}</p>
+        <p>Integrantes: {equipo.length} de 4</p>
+        <p>Coste total: {sumarCreditos(...equipo.map(heroe => heroe.coste))} créditos · Potencia: {resumen.potencia}</p>
+        {avisoReclutamiento && <p role="alert">{avisoReclutamiento}</p>}
         <p>Roles: {resumen.roles.join(", ") || "Ninguno"}</p>
-        {equipo.length === 0 ? <p>Recluta héroes para formar tu equipo.</p> : <ul>{equipo.map(heroe => <li key={heroe.id}>{heroe.nombre} <button type="button" onClick={() => setEquipo(actual => actual.filter(miembro => miembro.id !== heroe.id))}>Retirar a {heroe.nombre}</button></li>)}</ul>}
+        {equipo.length === 0 ? <p>Recluta héroes para formar tu equipo.</p> : <ul>{equipo.map(heroe => <li key={heroe.id}>{heroe.nombre} <button type="button" onClick={() => { setEquipo(actual => actual.filter(miembro => miembro.id !== heroe.id)); setAvisoReclutamiento(""); }}>Retirar a {heroe.nombre}</button></li>)}</ul>}
         <fieldset>
           <legend>Roles requeridos (prueba local)</legend>
           {rolesDisponibles.map(rol => <label key={rol}><input type="checkbox" checked={rolesRequeridos.includes(rol)} onChange={evento => {
@@ -66,7 +79,7 @@ export function App() {
           <p role="status">{rolesRequeridos.length === 0 ? "Selecciona los roles requeridos." : cumpleRoles ? "El equipo cumple los roles requeridos." : "Faltan roles requeridos."}</p>
         </fieldset>
       </section>
-      <div className="catalogo">{heroesFiltrados.map(heroe => <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={reclutar} />)}</div>
+      <div className="catalogo">{heroesFiltrados.map(heroe => <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={manejarReclutamiento} />)}</div>
     </>}
   </main>;
 }

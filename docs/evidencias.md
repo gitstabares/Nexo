@@ -4,10 +4,15 @@ Cada tema necesita implementación y prueba. Este archivo no es una calificació
 
 ## Módulo 3 · Gestores de paquetes
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Elegir y justificar un gestor de paquetes, documentar la instalación reproducible y registrar la versión de Node.js.
+
+Archivo y símbolo: [docs/instalacion.md](instalacion.md), `package.json` y `package-lock.json`. La instalación se realiza desde la raíz del proyecto; no requiere cambios en la interfaz.
+
+Prueba o captura: Se verificó la presencia de `package.json` y `package-lock.json` en el repositorio. Versión de Node.js informada: `v24.21.0`. Comando de instalación: `npm ci`; su resultado local aún no se ha verificado.
+
+Qué aprendí: npm permite reproducir la instalación a partir del archivo de bloqueo. Se eligió por su integración con Node.js y por conservar el gestor y el lockfile existentes. Los equivalentes en pnpm y Yarn requieren sus propios lockfiles. Commit de documentación: `dd3f383872bcc6c51117cdc81e74facbaf5ca26e`.
+
+Pendiente: Ejecutar `npm ci` y registrar el resultado de la instalación local.
 
 ## Módulo 4 · Primer proyecto React y Vite
 

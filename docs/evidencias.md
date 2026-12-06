@@ -16,10 +16,15 @@ Pendiente: Ejecutar `npm ci` y registrar el resultado de la instalación local.
 
 ## Módulo 4 · Primer proyecto React y Vite
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Crear un componente React reutilizable para el catálogo, comunicar la selección mediante props, cambiar el título, comprobar HMR y generar `dist`.
+
+Archivo y símbolo: `labs/vite/src/TarjetaHeroe.tsx` (`TarjetaHeroe`, props `heroe` y `onReclutar`) y `labs/vite/src/App.tsx` (`App`, estado `seleccionado`). El componente se utiliza dentro de `heroes.map`; al pulsar Reclutar se muestra el nombre seleccionado. El título es NEXO · Central de héroes.
+
+Prueba o captura: Revisión estática del código integrado: se pasa `heroe` y `onReclutar={setSeleccionado}`, se conserva la clave por id y se muestra el nombre mediante el estado. El entorno de comprobación no pudo acceder a GitHub por Git (fallo DNS), por lo que no se verificaron la instalación, HMR, typecheck ni build. Comandos para verificar localmente: `npm ci`, `npm run dev`, `npm run typecheck` y `npm run build`.
+
+Qué aprendí: Las props permiten reutilizar componentes y comunicar eventos del hijo al padre; `useState` actualiza la interfaz al seleccionar un héroe. Se conservaron los retratos y clases CSS del catálogo para no perder el diseño existente. Commits: `2c830a277756200f9e8d5ddf1c67e4fd9bc65c08` (componente) y `16148bfd5abe21124dd974e8787a55c95b865931` (integración).
+
+Pendiente: Ejecutar la aplicación, seleccionar un héroe, modificar el título con el servidor de desarrollo activo y comprobar HMR sin recarga completa; ejecutar typecheck y build, verificar `dist` y registrar los resultados reales.
 
 ## Módulo 3 · TypeScript profundizado
 

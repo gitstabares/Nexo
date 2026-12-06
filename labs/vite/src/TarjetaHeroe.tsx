@@ -6,6 +6,11 @@ export function TarjetaHeroe({ heroe, onReclutar }: { heroe: Heroe; onReclutar: 
     <div className="ficha">
       <h2>{heroe.nombre}</h2>
       <p>{heroe.rol} · {heroe.coste} créditos</p>
+      <dl>
+        {Object.entries({ Fuerza: heroe.fuerza, Inteligencia: heroe.inteligencia, Velocidad: heroe.velocidad }).map(([nombre, valor]) => (
+          <div key={nombre}><dt>{nombre}</dt><dd>{valor}</dd></div>
+        ))}
+      </dl>
       <button type="button" onClick={() => onReclutar(heroe)}>Reclutar</button>
     </div>
   </article>;

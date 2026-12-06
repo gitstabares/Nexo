@@ -52,10 +52,15 @@ Pendiente: Comprobar la búsqueda en el navegador con `npm run dev`, ejecutar `n
 
 ## Módulo 3 · Recorrer arrays y objetos
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Combinar map, filter, find, some/every y reduce para catálogo, requisitos y coste; recorrer estadísticas sin duplicar marcado.
+
+Archivo y símbolo: `packages/dominio/resumir.ts` (`resumirEquipo`), `labs/vite/src/App.tsx` (`equipo`, `resumen`, `reclutar`, `cumpleRoles`), `labs/vite/src/TarjetaHeroe.tsx` (`Object.entries`) y `tests/dominio/resumir.test.mjs`. La sección Mi equipo muestra coste, potencia, roles, integrantes y comprobación local de roles requeridos. Reclutar evita duplicados y Retirar usa filter.
+
+Prueba o captura: En una copia local del módulo y las pruebas, `node --experimental-strip-types --test tests/dominio/resumir.test.mjs` con Node v22.16.0 dio 4 aprobadas y 0 fallidas: equipo vacío, coste 90 y potencia 211 con tres héroes, roles únicos y redondeo al final. `tsc --noEmit --strict --target ES2020 packages/dominio/resumir.ts` con TypeScript 5.8.3 terminó sin errores. No se ejecutó el editor docente ni la aplicación completa.
+
+Qué aprendí: reduce acumula coste y estadísticas, map transforma elementos, Set elimina duplicados conservando el orden, find localiza miembros y every/some comprueban los requisitos. Se redondea después de sumar todas las estadísticas para evitar errores acumulados. Object.entries permite renderizar una sola estructura para las tres estadísticas. Se eligió una selección local de roles requeridos, sin asumir requisitos de una misión real ni alterar la API. Commits: `a35f3bad7ac6d64a6978ee89f4f23acf5593190c` (resumen), `ce22411210c7c8b31d7a247f1030c9973e11ab8d` (pruebas), `7062212e464ac4ca3b07841369ae2be167483b69` (equipo), `cb5129315b73f618f28f9b517e2da09cd99e7626` (estadísticas).
+
+Pendiente: Comprobar en el navegador reclutar, retirar, roles requeridos y estadísticas; ejecutar `npm run typecheck` y `npm run build` del proyecto completo y registrar los resultados reales.
 
 ## Módulo 3 · Spread y rest
 

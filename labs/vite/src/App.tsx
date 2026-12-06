@@ -4,11 +4,14 @@ import { TarjetaHeroe } from "./TarjetaHeroe";
 import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { validarCatalogo } from "../../../packages/dominio/catalogo";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
+import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { catalogoInvalido, catalogoValido } from "./fixtures/catalogo";
 
 export function App() {
   const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({ estado: "cargando" });
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null);
+  const [equipo, setEquipo] = useState<Heroe[]>([]);
+  const [rolesRequeridos, setRolesRequeridos] = useState<string[]>([]);
   const [busqueda, setBusqueda] = useState("");
   const [intento, setIntento] = useState(0);
   useEffect(() => {
@@ -32,6 +35,15 @@ export function App() {
     return () => controller.abort();
   }, [intento]);
   const heroesFiltrados = carga.estado === "listo" ? filtrarHeroes(carga.datos, busqueda) : [];
+  const resumen = resumirEquipo(equipo);
+  const rolesDisponibles = carga.estado === "listo" ? [...new Set(carga.datos.map(heroe => heroe.rol))] : [];
+  const cumpleRoles = rolesRequeridos.every(rol => equipo.some(heroe => heroe.rol === rol));
+
+  function reclutar(heroe: Heroe) {
+    setSeleccionado(heroe);
+    setEquipo(actual => actual.find(miembro => miembro.id === heroe.id) ? actual : [...actual, heroe]);
+  }
+
   return <main>
     <header><p>RETO 04 / MI LABORATORIO</p><h1>NEXO · Central de héroes</h1><p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p></header>
     {carga.estado === "cargando" ? <p role="status">Buscando héroes…</p> : carga.estado === "error" ? <div role="alert"><p>{carga.mensaje}</p><button onClick={() => setIntento(n => n + 1)}>Reintentar</button></div> : <>
@@ -40,7 +52,21 @@ export function App() {
       <p role="status">{heroesFiltrados.length} de {carga.datos.length} héroes encontrados</p>
       {heroesFiltrados.length === 0 && <p>No se encontraron héroes.</p>}
       <p role="status">{seleccionado ? `Héroe seleccionado: ${seleccionado.nombre}` : "Ningún héroe seleccionado"}</p>
-      <div className="catalogo">{heroesFiltrados.map(heroe => <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={setSeleccionado} />)}</div>
+      <section aria-labelledby="titulo-equipo">
+        <h2 id="titulo-equipo">Mi equipo</h2>
+        <p>Coste total: {resumen.coste} créditos · Potencia: {resumen.potencia}</p>
+        <p>Roles: {resumen.roles.join(", ") || "Ninguno"}</p>
+        {equipo.length === 0 ? <p>Recluta héroes para formar tu equipo.</p> : <ul>{equipo.map(heroe => <li key={heroe.id}>{heroe.nombre} <button type="button" onClick={() => setEquipo(actual => actual.filter(miembro => miembro.id !== heroe.id))}>Retirar a {heroe.nombre}</button></li>)}</ul>}
+        <fieldset>
+          <legend>Roles requeridos (prueba local)</legend>
+          {rolesDisponibles.map(rol => <label key={rol}><input type="checkbox" checked={rolesRequeridos.includes(rol)} onChange={evento => {
+            const marcado = evento.currentTarget.checked;
+            setRolesRequeridos(actual => marcado ? [...actual, rol] : actual.filter(requisito => requisito !== rol));
+          }} /> {rol} </label>)}
+          <p role="status">{rolesRequeridos.length === 0 ? "Selecciona los roles requeridos." : cumpleRoles ? "El equipo cumple los roles requeridos." : "Faltan roles requeridos."}</p>
+        </fieldset>
+      </section>
+      <div className="catalogo">{heroesFiltrados.map(heroe => <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={reclutar} />)}</div>
     </>}
   </main>;
 }

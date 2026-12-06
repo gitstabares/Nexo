@@ -28,10 +28,15 @@ Pendiente: Ejecutar la aplicación, seleccionar un héroe, modificar el título 
 
 ## Módulo 3 · TypeScript profundizado
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Unificar el estado de carga mediante una unión discriminada, validar el catálogo con Zod y rechazar un coste de tipo texto.
+
+Archivo y símbolo: `packages/dominio/estado.ts` (`EstadoCarga<T>`, `esObjeto`), `packages/dominio/catalogo.ts` (`validarCatalogo`), `labs/vite/src/App.tsx` (estado `carga` y alerta de error), `labs/vite/src/fixtures/catalogo.ts` (fixtures válido e inválido). Zod 3.25.76 se añadió a `package.json` y `package-lock.json`.
+
+Prueba o captura: Revisión estática: el esquema exige números para coste y estadísticas, y el fixture inválido contiene `coste: "100"`. En desarrollo, abrir `/?fixture=valido` debe mostrar el catálogo y `/?fixture=invalido` debe mostrar una alerta que identifica `heroes.0.coste`. No se ejecutaron estas pruebas: `npm view` falló con EAI_AGAIN y Git no pudo resolver github.com. El lockfile se actualizó manualmente sin inventar el hash de integridad de Zod.
+
+Qué aprendí: TypeScript restringe los estados posibles mediante el discriminante `estado`, pero los datos externos requieren validación en tiempo de ejecución. Se eligió `safeParse` sin coerción para rechazar valores de tipo incorrecto; los fixtures solo se activan en desarrollo. Commits: `6ecf5d39e5713c9d288ae156aee2179bdd3addbf` (estado), `94efffd2887bb9f571d6dda9ec133aa634956184` (validación), `99f8584dc44bba80f246657acb35cad7592a37fe` (integración).
+
+Pendiente: Ejecutar `npm install --package-lock-only` para completar y comprobar el lockfile, `npm ci`, `npm run typecheck`, `npm run build` y comprobar ambos fixtures con `npm run dev`. Registrar resultados reales.
 
 ## Módulo 3 · Funciones flecha y anónimas
 

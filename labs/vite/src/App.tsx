@@ -8,6 +8,8 @@ import { TarjetaHeroe } from "./TarjetaHeroe";
 import type { EstadoCarga } from "@dominio/estado";
 import { filtrarHeroes } from "@dominio/filtrar";
 import { resumirEquipo } from "@dominio/resumir";
+import { puntuarEquipo, mediaJS } from "@dominio/puntuacion";
+import { cargarMotor, type Motor } from "./potenciaWasm";
 import { etiquetaMision } from "@dominio/etiqueta";
 import { sumarCreditos } from "@dominio/reclutar";
 import { useCatalogo } from "./useCatalogo";
@@ -74,7 +76,29 @@ function Catalogo() {
   }) : [];
   const idsNoDisponibles = carga.estado === "listo" ? ids.filter(id => !equipo.some(heroe => heroe.id === id)) : [];
   const resumen = resumirEquipo(equipo);
-  const potencia = resumen.potencia;
+  const [motor, setMotor] = useState<Motor | null>(null);
+  const [medicion, setMedicion] = useState("");
+  useEffect(() => {
+    let vigente = true;
+    cargarMotor(import.meta.env.BASE_URL + "potencia.wasm").then(resultado => {
+      if (vigente) setMotor(resultado);
+    });
+    return () => { vigente = false; };
+  }, []);
+  const potencia = puntuarEquipo(equipo, motor?.media ?? mediaJS);
+  function medir() {
+    if (!motor || equipo.length === 0) return;
+    const repeticiones = 10000;
+    function ejecutar(media: typeof mediaJS) {
+      const inicio = performance.now();
+      let control = 0;
+      for (let i = 0; i < repeticiones; i++) control += puntuarEquipo(equipo, media);
+      return { ms: performance.now() - inicio, control };
+    }
+    const js = ejecutar(mediaJS);
+    const seleccionado = ejecutar(motor.media);
+    setMedicion(`JS: ${js.ms.toFixed(3)} ms; ${motor.origen}: ${seleccionado.ms.toFixed(3)} ms + carga/transferencia ${motor.cargaMs.toFixed(3)} ms = ${(seleccionado.ms + motor.cargaMs).toFixed(3)} ms; paridad: ${js.control === seleccionado.control ? "sí" : "no"} (${repeticiones} equipos).`);
+  }
   const rolesDisponibles = carga.estado === "listo" ? [...new Set(carga.datos.map(heroe => heroe.rol))] : [];
   const cumpleRoles = rolesRequeridos.every(rol => equipo.some(heroe => heroe.rol === rol));
 
@@ -124,6 +148,11 @@ function Catalogo() {
         <Dialogo abierto={confirmarVaciado} titulo="¿Vaciar equipo?" onCerrar={() => setConfirmarVaciado(false)} onConfirmar={() => { dispatch({ tipo: "vaciar" }); setSeleccionado(null); setAvisoReclutamiento(""); setConfirmarVaciado(false); }}>Se retirarán todos los integrantes del equipo guardado.</Dialogo>
         {idsNoDisponibles.length > 0 && <div role="status"><p>Hay integrantes guardados que no aparecen en el catálogo actual. No se eliminan automáticamente; puedes retirarlos.</p><ul>{idsNoDisponibles.map(id => <li key={id}>Héroe #{id} no disponible <button type="button" onClick={() => dispatch({ tipo: "retirar", id })}>Retirar ID {id}</button></li>)}</ul></div>}
         <p>Coste total: {costeEquipo} créditos · Potencia: {potencia}</p>
+        <p role="status">Motor: {motor?.origen ?? "JavaScript (cargando WASM)"}</p>
+        <button type="button" disabled={!motor || !equipo.length} onClick={medir}>Medir potencia JS y WASM</button>
+        <button type="button" onClick={async () => { setMotor(await cargarMotor(import.meta.env.BASE_URL + "potencia-inexistente.wasm")); setMedicion(""); }}>Simular fallo de carga</button>
+        <button type="button" onClick={async () => { setMotor(await cargarMotor(import.meta.env.BASE_URL + "potencia.wasm")); setMedicion(""); }}>Recargar motor</button>
+        {medicion && <p role="status">{medicion}</p>}
         <p>Objetivo de práctica: {objetivoPotencia} · {potencia >= objetivoPotencia ? "Objetivo alcanzado" : "Objetivo pendiente"}</p>
         {avisoReclutamiento && <Aviso error>{avisoReclutamiento}</Aviso>}
         <p>Roles: {resumen.roles.join(", ") || "Ninguno"}</p>

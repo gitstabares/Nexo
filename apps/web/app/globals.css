@@ -1,4 +1,14 @@
-* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; }
-a { color: #345b19; }
-a:focus-visible, button:focus-visible { outline: 3px solid #345b19; outline-offset: 3px; }
+/* Hoja global de la app Next.js.
+   Importa el sistema de tokens compartido;
+   los @import van antes que cualquier regla. */
+
+@import "../../../packages/estilos/primitivos.css";
+@import "../../../packages/estilos/escalas.css";
+@import "../../../packages/estilos/semanticos.css";
+@import "../../../packages/estilos/base.css";
+
+:root {
+  /* next/font crea estas variables en <html> */
+  --nexo-fuente-texto: var(--fuente-dm-sans), system-ui, sans-serif;
+  --nexo-fuente-titulo: var(--fuente-space-grotesk), system-ui, sans-serif;
+}

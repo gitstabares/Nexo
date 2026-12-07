@@ -22,7 +22,7 @@ export default function Campana() {
           Cada tarjeta enlaza a /formacion/[id]. Agrega app/loading.tsx y app/error.tsx con reintento.
         </Pendiente>
         <p>
-          Mientras tanto puedes navegar a la <Link href="/formacion/1">formación de la misión 1</Link>.
+          Mientras tanto puedes navegar a la <Link href="/formacion/1" className="boton-primario">Formación de la misión 1</Link>.
         </p>
       </section>
     </main>

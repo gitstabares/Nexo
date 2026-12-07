@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { serializarFiltros, leerFiltros, validarFormularioFiltros } from "../../../packages/dominio/filtros";
-import type { Heroe } from "../../../packages/dominio/tipos";
+import { serializarFiltros, leerFiltros, validarFormularioFiltros } from "@dominio/filtros";
+import type { Heroe } from "@dominio/tipos";
 import { EstadoCatalogo } from "./EstadoCatalogo";
 import { Aviso, Dialogo, Filtros } from "./ui";
 import { TarjetaHeroe } from "./TarjetaHeroe";
-import type { EstadoCarga } from "../../../packages/dominio/estado";
-import { filtrarHeroes } from "../../../packages/dominio/filtrar";
-import { resumirEquipo } from "../../../packages/dominio/resumir";
-import { etiquetaMision } from "../../../packages/dominio/etiqueta";
-import { sumarCreditos } from "../../../packages/dominio/reclutar";
+import type { EstadoCarga } from "@dominio/estado";
+import { filtrarHeroes } from "@dominio/filtrar";
+import { resumirEquipo } from "@dominio/resumir";
+import { etiquetaMision } from "@dominio/etiqueta";
+import { sumarCreditos } from "@dominio/reclutar";
 import { useCatalogo } from "./useCatalogo";
 import { EquipoProvider, useEquipo } from "./EquipoContext";
 

@@ -5,10 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite --config labs/vite/vite.config.ts",
-    "build": "tsc --noEmit && vite build --config labs/vite/vite.config.ts",
+    "build": "npm run typecheck && vite build --config labs/vite/vite.config.ts",
     "preview": "vite preview --config labs/vite/vite.config.ts",
     "typecheck": "tsc --noEmit",
-    "test:ui": "tsc --target ES2020 --module NodeNext --moduleResolution NodeNext --jsx react-jsx --esModuleInterop --skipLibCheck --outDir .tmp-ui labs/vite/src/EstadoCatalogo.tsx && node --test tests/ui/estadoCatalogo.test.mjs"
+    "test:ui": "tsc --target ES2020 --module NodeNext --moduleResolution NodeNext --jsx react-jsx --esModuleInterop --skipLibCheck --outDir .tmp-ui labs/vite/src/EstadoCatalogo.tsx && node --test tests/ui/estadoCatalogo.test.mjs",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:node": "node --test tests/dominio/*.test.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
@@ -20,6 +25,12 @@
     "@types/react-dom": "18.3.1",
     "typescript": "5.6.3",
     "vite": "8.4.0",
-    "@vitejs/plugin-react": "6.3.0"
+    "@vitejs/plugin-react": "6.3.0",
+    "eslint": "^9.39.0",
+    "@eslint/js": "^9.39.0",
+    "typescript-eslint": "^8.46.0",
+    "globals": "^16.5.0",
+    "prettier": "^3.6.2",
+    "vitest": "^4.1.11"
   }
 }

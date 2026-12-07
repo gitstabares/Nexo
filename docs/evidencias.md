@@ -148,10 +148,15 @@ Pendiente: Pegar EstadoCatalogo en editor docente y ejecutar Comprobar mi códig
 
 ## Módulo 3 · Tooling y flujo de desarrollo
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Configurar los seis scripts solicitados, ESLint, Prettier, Vitest, alias y variables por ambiente sin secretos; evidenciar revisión de PR.
+
+Archivo y símbolo: `package.json` (scripts y dependencias), `eslint.config.js`, `.prettierrc.json`, `.prettierignore`, `vitest.config.ts`, `tests/dominio/tooling.vitest.test.ts`, `tsconfig.json`, `labs/vite/vite.config.ts`, `labs/vite/src/App.tsx`, `.env.example` y `.gitignore`. El alias @dominio se utiliza en App y en las pruebas de Vitest; se conserva la API pública de catálogo.
+
+Prueba o captura: Se revisó el contrato de scripts y JSON mediante lectura y JSON.parse del archivo. El entorno dispone de Node v22.16.0 y npm 10.9.2; `npm view vitest version --fetch-retries=0 --fetch-timeout=5000` falló con EAI_AGAIN al resolver registry.npmjs.org. No se instalaron dependencias ni se ejecutaron los seis scripts, no se actualizó package-lock.json y no se aplicó Prettier a todo el repositorio. Las tres pruebas de Vitest se prepararon, no se declaran aprobadas. Se revisarán archivos y commits mediante comparación de rama antes de integrar el PR; esto no constituye aprobación independiente ni CI aprobada.
+
+Qué aprendí: npm run ejecuta scripts locales; vitest run no usa watch y && impide compilar si falla TypeScript. ESLint usa Flat Config, Prettier separa formato y Vitest utiliza un patrón explícito para no ejecutar las pruebas de Node ni Playwright con el runner equivocado. Se eligió Vitest 4.1 por soporte de Vite 8, un alias coherente entre TS/Vite/Vitest y archivos .env por modo ignorados por Git. Las variables VITE_* son públicas. Referencias: https://docs.npmjs.com/cli/using-npm/scripts y https://vite.dev/config/. Commits: `e80663e6851346831fda9c015a0b5ae48be17e6a` (scripts), `caa38ca3c5ce82b4a5ea0b5ddaa37a549f9ffcb9` (lint), `f6bfe9aa729c2c605361c8d295d9f7b236d1507c` (formato), `9438f22285b599cf85b7a80f7ebd6dbbca5d0` (Vitest), `25a03b0147c2ae223fc838a64dfcb158b7a45d53` (alias), `532426d3d4d8cd1553b17039e42dd2dd539613c0` (ambientes).
+
+Pendiente: Ejecutar `npm install` para regenerar y guardar package-lock.json antes de usar npm ci; ejecutar `npm run format`, revisar diff, corregir lint y ejecutar los seis scripts, pruebas Node/UI, comprobar que build falla ante error TS y probar variables por modo. Ejecutar editor docente y registrar resultados reales y revisión independiente del PR si se requiere.
 
 ## Módulo 3 · Testing frontend
 

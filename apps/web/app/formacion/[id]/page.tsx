@@ -3,7 +3,6 @@ import { PlanificadorCliente } from "../../../components/PlanificadorCliente";
 import { DetalleMision } from "../../../components/DetalleMision";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { Pendiente } from "../../../components/Pendiente";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -26,9 +25,6 @@ export default async function Formacion({ params }: Props) {
       <div>
         <section aria-label="Héroes disponibles">
           <PlanificadorCliente misionId={misionId} />
-          <Pendiente pasos={[17, 25]} titulo="Tarjetas y caché">
-            Integra las tarjetas definitivas, el servicio REST y la estrategia de caché.
-          </Pendiente>
         </section>
       </div>
     </main>

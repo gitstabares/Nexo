@@ -1,4 +1,5 @@
 "use client";
+import styles from "../../components/Formularios.module.css";
 
 import { useState, useRef, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -34,11 +35,11 @@ export default function Ingresar() {
   }
   return <main className="pagina">
     <h1>{registro ? "Registrar cuenta" : "Ingresar"}</h1>
-    <form onSubmit={enviar}>
+    <form className={styles.formulario} onSubmit={enviar}>
       <fieldset disabled={cargando}>
         <label>Alias <input required autoComplete="username" value={usuario} onChange={e => setUsuario(e.currentTarget.value)} /></label>
         <label>Clave <input required type="password" autoComplete={registro ? "new-password" : "current-password"} value={clave} onChange={e => setClave(e.currentTarget.value)} /></label>
-        <button type="submit">{registro ? "Registrar cuenta" : "Ingresar"}</button>
+        <button className="boton-primario" type="submit">{registro ? "Registrar cuenta" : "Ingresar"}</button>
         <button type="button" onClick={() => { setRegistro(v => !v); setError(""); }}>{registro ? "Ya tengo cuenta" : "Crear cuenta"}</button>
       </fieldset>
     </form>

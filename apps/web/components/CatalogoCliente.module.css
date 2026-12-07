@@ -1,0 +1,4 @@
+.filtros { display: flex; flex-wrap: wrap; align-items: end; gap: var(--espacio-4); }
+.filtros label { display: grid; gap: var(--espacio-1); min-width: 0; }
+.catalogo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--espacio-4); }
+.paginacion { display: flex; flex-wrap: wrap; gap: var(--espacio-4); margin-block: var(--espacio-5); }

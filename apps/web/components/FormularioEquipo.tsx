@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./Formularios.module.css";
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useForm, Controller } from "react-hook-form";
@@ -57,7 +58,7 @@ export function FormularioEquipo({ heroes, mision, onGuardado }: { heroes: Heroe
     } finally { bloqueo.current = false; }
   }
 
-  return <form onSubmit={evento => { void handleSubmit(guardar)(evento); }} noValidate>
+  return <form className={styles.formulario} onSubmit={evento => { void handleSubmit(guardar)(evento); }} noValidate>
     <fieldset disabled={isSubmitting}>
       <legend>Guardar equipo</legend>
       <label>Nombre del equipo <input {...register("nombre")} aria-invalid={!!errors.nombre} aria-describedby={errors.nombre ? "error-nombre-equipo" : undefined} /></label>
@@ -87,7 +88,7 @@ export function FormularioEquipo({ heroes, mision, onGuardado }: { heroes: Heroe
       </fieldset>} />
       {!mision && <p role="status">No se puede guardar hasta disponer del presupuesto y roles de la misión.</p>}
       {!sesion && <p>Para guardar, <Link href="/ingresar">inicia sesión</Link>.</p>}
-      <button type="submit" disabled={!sesion || !mision || isSubmitting}>{isSubmitting ? "Guardando…" : "Guardar equipo"}</button>
+      <button className="boton-primario" type="submit" disabled={!sesion || !mision || isSubmitting}>{isSubmitting ? "Guardando…" : "Guardar equipo"}</button>
     </fieldset>
     {errors.root?.reglas && <p role="alert">{errors.root.reglas.message}</p>}
     {errors.root?.servidor && <p role="alert">{errors.root.servidor.message}</p>}

@@ -1,19 +1,37 @@
+"use client";
+
 import type { Heroe } from "../../../packages/dominio/tipos";
-import { Pendiente } from "./Pendiente";
+import { EnlaceHeroe } from "./EnlaceHeroe";
+import { RetratoHeroe } from "./RetratoHeroe";
+import { useEquipo } from "../context/equipo";
+import styles from "./TarjetaHeroe.module.css";
 
 type Props = {
   heroe: Heroe;
   seleccionada?: boolean;
 };
 
-// Tarjeta de un héroe del catálogo. Recibe los datos por props; no hace peticiones.
-export function TarjetaHeroe({ heroe }: Props) {
+export function TarjetaHeroe({ heroe, seleccionada: marcada }: Props) {
+  const { ids, despachar } = useEquipo();
+  const seleccionada = marcada ?? ids.includes(heroe.id);
   return (
-    <Pendiente pasos={[2, 15, 36]} titulo={`Tarjeta de ${heroe.nombre}`}>
-      Lleva aquí tu TarjetaHeroe del laboratorio (paso 2): retrato del atlas, rol, coste,
-      estadísticas y botón Reclutar que despacha {"{ tipo: \"añadir\", id }"} al EquipoContext.
-      El nombre enlaza al expediente con EnlaceHeroe (paso 15). Los estilos van en
-      TarjetaHeroe.module.css (paso 36).
-    </Pendiente>
+    <article className={`${styles.tarjeta} ${seleccionada ? styles.seleccionada : ""}`}>
+      <RetratoHeroe heroe={heroe} />
+      <div className={styles.cuerpo}>
+        <p className={styles.rol}>{heroe.rol}</p>
+        <h3 className={styles.nombre}><EnlaceHeroe heroe={heroe} /></h3>
+        <p>{heroe.coste} créditos</p>
+        <dl className={styles.estadisticas}>
+          {Object.entries({ Fuerza: heroe.fuerza, Inteligencia: heroe.inteligencia, Velocidad: heroe.velocidad }).map(([nombre, valor]) => (
+            <div key={nombre}><dt>{nombre}</dt><dd>{valor}</dd></div>
+          ))}
+        </dl>
+        <button type="button" className="boton-primario" aria-pressed={seleccionada}
+          disabled={!seleccionada && ids.length >= 4}
+          onClick={() => despachar({ tipo: seleccionada ? "retirar" : "añadir", id: heroe.id })}>
+          {seleccionada ? "Retirar" : "Reclutar"} {heroe.nombre}
+        </button>
+      </div>
+    </article>
   );
 }

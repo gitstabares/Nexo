@@ -1,15 +1,48 @@
-import { Pendiente } from "../../components/Pendiente";
+"use client";
 
-// Registro e inicio de sesión contra la API docente.
+import { useState, useRef, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { iniciarSesion, registrarUsuario } from "../../lib/autenticacion";
+import { useSesion } from "../../context/sesion";
+
 export default function Ingresar() {
-  return (
-    <main className="pagina">
-      <h1>Ingresar</h1>
-      <Pendiente pasos={[19, 20]} titulo="Formulario de acceso">
-        Formulario con alias y clave, con etiquetas visibles y errores junto a cada campo (paso 20).
-        Llama a iniciarSesion o registrarUsuario (paso 19), guarda la respuesta con guardarSesion
-        de useSesion() y redirige a la campaña. Muestra «Ingresando…» mientras espera.
-      </Pendiente>
-    </main>
-  );
+  const [registro, setRegistro] = useState(false);
+  const [usuario, setUsuario] = useState("");
+  const [clave, setClave] = useState("");
+  const [cargando, setCargando] = useState(false);
+  const [error, setError] = useState("");
+  const bloqueo = useRef(false);
+  const { guardarSesion } = useSesion();
+  const router = useRouter();
+  async function enviar(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    if (bloqueo.current) return;
+    bloqueo.current = true;
+    setCargando(true);
+    setError("");
+    try {
+      const sesion = await (registro ? registrarUsuario : iniciarSesion)({ usuario, clave });
+      guardarSesion(sesion);
+      setClave("");
+      router.replace("/");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      bloqueo.current = false;
+      setCargando(false);
+    }
+  }
+  return <main className="pagina">
+    <h1>{registro ? "Registrar cuenta" : "Ingresar"}</h1>
+    <form onSubmit={enviar}>
+      <fieldset disabled={cargando}>
+        <label>Alias <input required autoComplete="username" value={usuario} onChange={e => setUsuario(e.currentTarget.value)} /></label>
+        <label>Clave <input required type="password" autoComplete={registro ? "new-password" : "current-password"} value={clave} onChange={e => setClave(e.currentTarget.value)} /></label>
+        <button type="submit">{registro ? "Registrar cuenta" : "Ingresar"}</button>
+        <button type="button" onClick={() => { setRegistro(v => !v); setError(""); }}>{registro ? "Ya tengo cuenta" : "Crear cuenta"}</button>
+      </fieldset>
+    </form>
+    {cargando && <p role="status">{registro ? "Registrando…" : "Ingresando…"}</p>}
+    {error && <p role="alert">{error}</p>}
+  </main>;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -19,11 +19,12 @@ export function FormularioEquipo({ heroes, mision }: { heroes: Heroe[]; mision?:
   const { sesion, limpiarSesion } = useSesion();
   const [resultado, setResultado] = useState("");
   const bloqueo = useRef(false);
-  const { register, control, handleSubmit, setError, clearErrors, formState: { errors, isSubmitting } } = useForm<Datos>({
+  const { register, control, handleSubmit, setError, clearErrors, setValue, formState: { errors, isSubmitting } } = useForm<Datos>({
     resolver: zodResolver(equipoSchema),
-    values: { nombre: "", integrantes: ids },
-    resetOptions: { keepDirtyValues: true },
+    defaultValues: { nombre: "", integrantes: ids },
   });
+
+  useEffect(() => { setValue("integrantes", ids, { shouldValidate: true }); }, [ids, setValue]);
 
   async function guardar(datos: Datos) {
     if (!sesion || bloqueo.current) return;
@@ -31,7 +32,8 @@ export function FormularioEquipo({ heroes, mision }: { heroes: Heroe[]; mision?:
     clearErrors("root");
     const validado = equipoSchema.safeParse(datos);
     if (!validado.success) return;
-    if (mision) {
+    if (!mision) { setError("root.reglas", { message: "No se dispone de los requisitos de la misión para validar el equipo." }); return; }
+    {
       const problemas = validarReglasEquipo(validado.data.integrantes, heroes, mision);
       if (problemas.length) { setError("root.reglas", { message: problemas.join(" ") }); return; }
     }
@@ -73,9 +75,9 @@ export function FormularioEquipo({ heroes, mision }: { heroes: Heroe[]; mision?:
         {errors.integrantes?.message && <p role="alert">{errors.integrantes.message}</p>}
         {errors.integrantes?.root?.message && <p role="alert">{errors.integrantes.root.message}</p>}
       </fieldset>} />
-      {!mision && <p role="status">Presupuesto y roles se comprobarán cuando se cargue la misión real.</p>}
+      {!mision && <p role="status">No se puede guardar hasta disponer del presupuesto y roles de la misión.</p>}
       {!sesion && <p>Para guardar, <Link href="/ingresar">inicia sesión</Link>.</p>}
-      <button type="submit" disabled={!sesion || isSubmitting}>{isSubmitting ? "Guardando…" : "Guardar equipo"}</button>
+      <button type="submit" disabled={!sesion || !mision || isSubmitting}>{isSubmitting ? "Guardando…" : "Guardar equipo"}</button>
     </fieldset>
     {errors.root?.reglas && <p role="alert">{errors.root.reglas.message}</p>}
     {errors.root?.servidor && <p role="alert">{errors.root.servidor.message}</p>}

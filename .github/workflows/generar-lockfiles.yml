@@ -1,0 +1,23 @@
+name: Generar lockfiles
+on:
+  push:
+    branches: [feature/ci-cd-y-devops]
+    paths: [.github/workflows/generar-lockfiles.yml]
+permissions:
+  contents: read
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --package-lock-only --ignore-scripts --prefix apps/web
+      - run: npm install --package-lock-only --ignore-scripts --prefix labs/signals
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lockfiles
+          path: |
+            apps/web/package-lock.json
+            labs/signals/package-lock.json

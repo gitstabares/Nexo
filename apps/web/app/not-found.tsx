@@ -1,0 +1,5 @@
+import Link from "next/link";
+
+export default function NotFound() {
+  return <main className="pagina"><h1>Página no encontrada</h1><Link href="/">Volver a la campaña</Link></main>;
+}

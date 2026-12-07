@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 import type { EstadoCarga } from "../../../packages/dominio/estado";
+import { cargarJSON } from "../../../packages/dominio/cargar";
+import { puntuarEquipo } from "../../../packages/dominio/puntuacion";
 import { validarCatalogo } from "../../../packages/dominio/catalogo";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
@@ -19,28 +21,47 @@ export function App() {
   const [misiones, setMisiones] = useState<EstadoCarga<{ id: number; nombre: string; presupuesto: number }[]> | null>(null);
   const [misionId, setMisionId] = useState<number | null>(null);
   const [intento, setIntento] = useState(0);
+  const [objetivoPotencia, setObjetivoPotencia] = useState(200);
+  const peticionActual = useRef<AbortController | null>(null);
   useEffect(() => {
     const controller = new AbortController();
+    peticionActual.current = controller;
     setCarga({ estado: "cargando" });
     const fixture = import.meta.env.DEV ? new URLSearchParams(window.location.search).get("fixture") : null;
     const obtenerCatalogo: Promise<unknown> = fixture === "invalido"
       ? Promise.resolve(catalogoInvalido)
       : fixture === "valido"
         ? Promise.resolve(catalogoValido)
-        : fetch((import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1") + "/catalogo", { signal: controller.signal })
-          .then(r => { if (!r.ok) throw new Error("No pudimos cargar los héroes"); return r.json(); });
-    obtenerCatalogo
-      .then(datos => {
+        : cargarJSON<unknown>((import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1") + "/catalogo", controller.signal);
+    Promise.all([
+      obtenerCatalogo,
+      cargarJSON<unknown>(import.meta.env.BASE_URL + "reglas-practica.json", controller.signal),
+    ])
+      .then(([datos, reglas]) => {
         const heroes = validarCatalogo(datos);
-        if (!controller.signal.aborted) setCarga({ estado: "listo", datos: heroes });
+        if (typeof reglas !== "object" || reglas === null || !("objetivoPotencia" in reglas) ||
+            typeof reglas.objetivoPotencia !== "number" || !Number.isFinite(reglas.objetivoPotencia) || reglas.objetivoPotencia < 0) {
+          throw new Error("Reglas de práctica inválidas");
+        }
+        if (!controller.signal.aborted) {
+          setObjetivoPotencia(reglas.objetivoPotencia);
+          setCarga({ estado: "listo", datos: heroes });
+        }
       })
       .catch((e: unknown) => {
-        if (!controller.signal.aborted) setCarga({ estado: "error", mensaje: e instanceof Error ? e.message : String(e) });
+        if (!controller.signal.aborted) {
+          setCarga({ estado: "error", mensaje: e instanceof Error ? e.message : String(e) });
+          controller.abort();
+        }
       });
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      if (peticionActual.current === controller) peticionActual.current = null;
+    };
   }, [intento]);
   const heroesFiltrados = carga.estado === "listo" ? filtrarHeroes(carga.datos, busqueda) : [];
   const resumen = resumirEquipo(equipo);
+  const potencia = puntuarEquipo(equipo);
   const rolesDisponibles = carga.estado === "listo" ? [...new Set(carga.datos.map(heroe => heroe.rol))] : [];
   const cumpleRoles = rolesRequeridos.every(rol => equipo.some(heroe => heroe.rol === rol));
 
@@ -55,6 +76,14 @@ export function App() {
       setMisiones({ estado: "listo", datos: misionesDemo });
     } catch (error: unknown) {
       setMisiones({ estado: "error", mensaje: error instanceof Error ? error.message : String(error) });
+    }
+  }
+
+  function cancelarCarga() {
+    const controller = peticionActual.current;
+    if (controller && !controller.signal.aborted) {
+      controller.abort();
+      setCarga({ estado: "error", mensaje: "Petición cancelada por el usuario." });
     }
   }
 
@@ -74,7 +103,7 @@ export function App() {
 
   return <main>
     <header><p>RETO 04 / MI LABORATORIO</p><h1>NEXO · Central de héroes</h1><p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p></header>
-    {carga.estado === "cargando" ? <p role="status">Buscando héroes…</p> : carga.estado === "error" ? <div role="alert"><p>{carga.mensaje}</p><button onClick={() => setIntento(n => n + 1)}>Reintentar</button></div> : <>
+    {carga.estado === "cargando" ? <div><p role="status">Buscando héroes y reglas…</p><button type="button" onClick={cancelarCarga}>Cancelar carga</button></div> : carga.estado === "error" ? <div role="alert"><p>{carga.mensaje}</p><button onClick={() => setIntento(n => n + 1)}>Reintentar</button></div> : <>
       <h2>{carga.datos.length} héroes disponibles</h2>
       <label>Buscar héroe por nombre <input type="search" value={busqueda} onChange={evento => setBusqueda(evento.currentTarget.value)} /></label>
       <p role="status">{heroesFiltrados.length} de {carga.datos.length} héroes encontrados</p>
@@ -83,7 +112,8 @@ export function App() {
       <section aria-labelledby="titulo-equipo">
         <h2 id="titulo-equipo">Mi equipo</h2>
         <p>Integrantes: {equipo.length} de 4</p>
-        <p>Coste total: {costeEquipo} créditos · Potencia: {resumen.potencia}</p>
+        <p>Coste total: {costeEquipo} créditos · Potencia: {potencia}</p>
+        <p>Objetivo de práctica: {objetivoPotencia} · {potencia >= objetivoPotencia ? "Objetivo alcanzado" : "Objetivo pendiente"}</p>
         {avisoReclutamiento && <p role="alert">{avisoReclutamiento}</p>}
         <p>Roles: {resumen.roles.join(", ") || "Ninguno"}</p>
         {equipo.length === 0 ? <p>Recluta héroes para formar tu equipo.</p> : <ul>{equipo.map(heroe => <li key={heroe.id}>{heroe.nombre} <button type="button" onClick={() => { setEquipo(actual => actual.filter(miembro => miembro.id !== heroe.id)); setAvisoReclutamiento(""); }}>Retirar a {heroe.nombre}</button></li>)}</ul>}

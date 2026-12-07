@@ -24,6 +24,7 @@
   },
   "include": [
     "labs/vite/src",
-    "packages/dominio"
+    "packages/dominio",
+    "packages/estilos/**/*.ts"
   ]
 }

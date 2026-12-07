@@ -396,3 +396,15 @@ Prueba o captura: verificación estática del contenido recuperado de GitHub med
 Qué aprendí: separar los valores primitivos de los roles semánticos permite mantener una paleta común y cambiar su uso sin modificar componentes. Referencia: https://developer.mozilla.org/es/docs/Web/CSS/Using_CSS_custom_properties .
 
 Pendiente: pulsar Comprobar mi código en el editor docente e inspeccionar el botón de la referencia NEXO en DevTools para verificar el color computado #c9ee85 (rgb(201, 238, 133)). No se ha comprobado el navegador ni la carga de archivos tipográficos.
+
+## Módulo 6 · Escalas de texto, espacio y movimiento
+
+Requisito: definir escalas de texto y espacio en rem, tipografía fluida con clamp(), alturas de línea sin unidad, interletrado en em, radios en px, sombras, contenedor y movimiento.
+
+Archivo y símbolo: `packages/estilos/escalas.css`, única regla `:root`, 31 propiedades personalizadas. Commit `6d9eb25416e82b7779da91e068077f8fc0c30365`.
+
+Prueba o captura: verificación estática en JavaScript del archivo recuperado de GitHub: 31 nombres únicos y no vacíos, 13 conversiones exactas de px a rem, dos clamp() con límites y vw indicados, cuatro radios en px, tres duraciones en ms, sombra elevada y curva exactas. Cálculo con raíz de 20px: texto-sm 16.25px y espacio-5 30px; no es medición en navegador.
+
+Qué aprendí: rem usa el tamaño de fuente raíz, em el tamaño de fuente del elemento en letter-spacing, clamp(min, preferido, max) limita el crecimiento fluido. Referencia consultada: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp . El enunciado aportado inicialmente contenía 0.12em para interletra-etiqueta. El usuario comunicó el rechazo del editor docente: se espera 0.2em. Se corrigió ese token a 0.2em. Posteriormente el usuario aportó el archivo corregido manualmente: radio-sm 6px, radio-lg 14px, sombra-dialogo 0 30px 100px #0008, duracion-rapida 180ms y duracion-lenta 450ms. Se sincronizó el CSS con esos valores, conservando los demás tokens. Commit `35c399d28b7450b5f063b67ed39b510f9f2337fb`. Pendiente confirmar aprobación completa del editor docente.
+
+Pendiente: pulsar Comprobar mi código; integrar los archivos de tokens en el paso 33 y comprobar tamaño predeterminado 20px y comportamiento fluido en navegador. No se modifica la interfaz en este paso.

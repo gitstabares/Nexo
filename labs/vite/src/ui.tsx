@@ -21,7 +21,7 @@ export function Filtros({ valores, roles, onChange, onSubmit, onLimpiar, error }
       {valores.rol && !roles.includes(valores.rol) && <option value={valores.rol}>{valores.rol} (no disponible)</option>}
       {roles.map(rol => <option key={rol} value={rol}>{rol}</option>)}
     </select></label>
-    <div className="acciones"><button type="submit">Aplicar filtros</button><button type="button" onClick={onLimpiar}>Limpiar filtros</button></div>
+    <div className="acciones"><button className="boton-primario" type="submit">Aplicar filtros</button><button type="button" onClick={onLimpiar}>Limpiar filtros</button></div>
     {error && <Aviso error>{error}</Aviso>}
   </Formulario>;
 }
@@ -48,7 +48,7 @@ export function Dialogo({ abierto, titulo, children, onCerrar, onConfirmar }: {
     <div>{children}</div>
     <div className="acciones">
       <button ref={cancelar} type="button" onClick={onCerrar}>Cancelar</button>
-      <button type="button" onClick={onConfirmar}>Confirmar</button>
+      <button className="boton-primario" type="button" onClick={onConfirmar}>Confirmar</button>
     </div>
   </dialog>;
 }

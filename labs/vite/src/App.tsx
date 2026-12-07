@@ -19,8 +19,8 @@ export function App() {
   const [mostrarCatalogo, setMostrarCatalogo] = useState(true);
   return <EquipoProvider>
     <main>
-      <header><p>RETO 04 / MI LABORATORIO</p><h1>NEXO · Central de héroes</h1><p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p></header>
-      <button type="button" onClick={() => setMostrarCatalogo(actual => !actual)}>{mostrarCatalogo ? "Desmontar catálogo" : "Montar catálogo"}</button>
+      <header><p className="kicker">RETO 04 / MI LABORATORIO</p><h1>NEXO · Central de héroes</h1><p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p></header>
+      <button className="boton-primario" type="button" onClick={() => setMostrarCatalogo(actual => !actual)}>{mostrarCatalogo ? "Desmontar catálogo" : "Montar catálogo"}</button>
       {mostrarCatalogo ? <Catalogo /> : <p role="status">Catálogo desmontado. Las peticiones pendientes se cancelan; el equipo se conserva.</p>}
     </main>
   </EquipoProvider>;
@@ -140,7 +140,7 @@ function Catalogo() {
       <p role="status">{heroesFiltrados.length} de {carga.datos.length} héroes encontrados</p>
       <EstadoCatalogo estado="listo" heroes={heroesFiltrados} onReintentar={reintentar} onSeleccionar={id => setSeleccionado(carga.datos.find(heroe => heroe.id === id) ?? null)} />
       <p role="status">{seleccionado ? `Héroe seleccionado: ${seleccionado.nombre}` : "Ningún héroe seleccionado"}</p>
-      <section aria-labelledby="titulo-equipo">
+      <section className="superficie" aria-labelledby="titulo-equipo">
         <h2 id="titulo-equipo">Mi equipo</h2>
         <p>Integrantes: {ids.length} de 4</p>
         {avisoGuardado && <Aviso error>{avisoGuardado}</Aviso>}
@@ -166,11 +166,11 @@ function Catalogo() {
           <p role="status">{rolesRequeridos.length === 0 ? "Selecciona los roles requeridos." : cumpleRoles ? "El equipo cumple los roles requeridos." : "Faltan roles requeridos."}</p>
         </fieldset>
       </section>
-      <section aria-labelledby="titulo-mision">
+      <section className="superficie tema-formacion" aria-labelledby="titulo-mision">
         <h2 id="titulo-mision">Misión de práctica</h2>
         <p>Nombre: <span>{etiqueta.nombre}</span>{etiqueta.nombre === "" && <small> (nombre vacío)</small>}</p>
         <p>Presupuesto: {etiqueta.presupuesto} créditos · Saldo: {etiqueta.presupuesto - costeEquipo}</p>
-        {(!misiones || misiones.estado === "error") && <button type="button" onClick={cargarMisiones}>Cargar misiones de práctica</button>}
+        {(!misiones || misiones.estado === "error") && <button className="boton-primario" type="button" onClick={cargarMisiones}>Cargar misiones de práctica</button>}
         {misiones?.estado === "cargando" && <p role="status">Cargando misiones…</p>}
         {misiones?.estado === "error" && <p role="alert">{misiones.mensaje}</p>}
         {misiones?.estado === "listo" && <label>Elegir misión <select value={misionId ?? ""} onChange={evento => setMisionId(evento.currentTarget.value === "" ? null : Number(evento.currentTarget.value))}>

@@ -272,10 +272,15 @@ Pendiente: Confirmar esquema real, ejecutar editor docente y Vitest, typecheck/b
 
 ## Módulo 4 · Reactividad y signals
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Crear laboratorio independiente con signal, computed, operaciones inmutables, presupuestos independientes y comparación medida con React Context.
+
+Archivo y símbolo: `labs/signals/src/presupuesto.ts` (crearPresupuesto), `labs/signals/src/App.tsx` (SaldoSignals, PotenciaSignals, ListaSignals, ReactDemo y Mediciones con Profiler), `labs/signals/tests/presupuesto.test.mjs` y `labs/signals/README.md`. El laboratorio muestra saldo y potencia derivados y controles de reclutamiento y retirada.
+
+Prueba o captura: Se prepararon tres pruebas Node sobre saldo, notificaciones mediante subscribe, inmutabilidad y presupuestos independientes. No se ejecutaron: `npm view @preact/signals-core version --fetch-retries=0 --fetch-timeout=5000` devolvió EAI_AGAIN con Node v22.16.0; no hay paquete en caché. No se verificaron editor docente, typecheck, build ni navegador. Secuencia esperada (no medición): 100, 75, 45, 70 de saldo. Se instrumentó Profiler para contar commits posteriores al montaje y duración de render; no se obtuvieron cifras reales.
+
+Qué aprendí: computed sigue las dependencias leídas sin copiar estado con useEffect; Context también permite derivar durante el render y conviene para sesión y estado compartido. Signals permite suscripciones finas, pero el beneficio depende de la carga y debe medirse. Se decidió usar Vite independiente, React 18 y datos ficticios (potencia = doble del coste), mantener Next.js intacto y aislar el lector de mediciones para evitar contaminar los contadores. Referencia: https://github.com/preactjs/signals/tree/main/packages/core. Commits: `9b5b2861725332fb93a34ff77f64d73e5d2981e7` (contrato), `895b0a38865ae43c8b4aceec313e6c464e2d73a0` (laboratorio), `2adff0fedca0320f88a6f147e25495f25320aaf2` (pruebas), `a9a015b54198d42e86b2c55c49f6c8d32fa1b976` (mediciones aisladas).
+
+Pendiente: Instalar dependencias y versionar lockfile de labs/signals, ejecutar npm test, typecheck, build, editor docente y navegador; repetir secuencia idéntica en ambas columnas y registrar commits y ms reales del Profiler.
 
 ## Módulo 6 · WebAssembly
 

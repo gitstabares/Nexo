@@ -1,7 +1,8 @@
 "use client";
 
 import { useEquipo } from "../context/equipo";
-import { Pendiente } from "./Pendiente";
+import { useState } from "react";
+import { AsignarEquipo } from "./AsignarEquipo";
 import type { Heroe, Mision } from "../../../packages/dominio/tipos";
 import { FormularioEquipo } from "./FormularioEquipo";
 
@@ -14,16 +15,13 @@ type Props = {
 // Panel lateral de la formación: el equipo actual, sus cifras y el botón para guardar.
 export function PanelEquipo({ misionId, heroes, mision }: Props) {
   const { ids } = useEquipo();
+  const [revision, setRevision] = useState(0);
   return (
     <aside className="panel-equipo" aria-label="Tu equipo">
       <p className="kicker">Misión {misionId} · {ids.length} de 4 héroes</p>
       {mision && <p>Presupuesto: {mision.presupuesto} · Roles: {mision.rolesRequeridos.join(", ")}</p>}
-      <FormularioEquipo heroes={heroes} mision={mision} />
-      <Pendiente pasos={[18, 21, 22]} titulo="Asignar y validar respuesta">
-        Valida la respuesta con interpretarEquipo
-        (paso 21) y asigna el equipo a la misión con asignarEquipo por GraphQL (paso 22) o con
-        crearAsignacion. Muestra los errores de la API (400, 401, 409) junto al botón.
-      </Pendiente>
+      <FormularioEquipo heroes={heroes} mision={mision} onGuardado={() => setRevision(n => n + 1)} />
+      <AsignarEquipo misionId={misionId} revision={revision} />
     </aside>
   );
 }

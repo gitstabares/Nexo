@@ -1,13 +1,9 @@
-import { equipoReducer } from "./equipoReducer.ts";
+import { normalizarIds } from "./normalizarIds.ts";
 
 export function recuperarEquipo(valor: string | null): number[] {
   try {
     const datos: unknown = JSON.parse(valor ?? "[]");
-    if (!Array.isArray(datos)) return [];
-    return datos.reduce<number[]>((equipo, id) =>
-      typeof id === "number" && Number.isSafeInteger(id)
-        ? equipoReducer(equipo, { tipo: "añadir", id })
-        : equipo, []);
+    return normalizarIds(datos).filter(Number.isSafeInteger).slice(0, 4);
   } catch {
     return [];
   }

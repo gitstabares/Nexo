@@ -172,10 +172,15 @@ Pendiente: Ejecutar npm test con dependencias instaladas, editor docente, typech
 
 ## Módulo 4 · Meta-frameworks
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Crear apps/web con Next.js y copiar el esqueleto docente; implementar rutaHeroe y EnlaceHeroe, rutas dinámicas, layout, loading, error y not-found; comparar arquitecturas.
+
+Archivo y símbolo: `apps/web/components/EnlaceHeroe.tsx` (`rutaHeroe`, `EnlaceHeroe`), `apps/web/app/catalogo/page.tsx`, `apps/web/app/heroes/[id]/page.tsx`, `apps/web/app/layout.tsx`, `apps/web/app/loading.tsx`, `apps/web/app/error.tsx`, `apps/web/app/not-found.tsx`, `apps/web/app/heroes/[id]/not-found.tsx` y `tests/ui/enlaceHeroe.vitest.test.tsx`. El catálogo contiene un enlace de demostración a /heroes/73, identificado como dato de práctica, y conserva los marcadores de la plantilla para API v2 y pasos posteriores.
+
+Prueba o captura: Se revisó el código y se prepararon nueve casos de Vitest (tres IDs válidos, cinco inválidos y HTML del enlace). No se ejecutaron Vitest, editor docente, navegación, typecheck ni build. `npm view create-next-app version --fetch-retries=0 --fetch-timeout=5000` falló con EAI_AGAIN en registry.npmjs.org (Node v22.16.0, npm 10.9.2). Por ello no se ejecutó create-next-app: se preparó manualmente una estructura equivalente con manifiesto Next 16/React 19 y copia de los blobs de la plantilla en la rama, sin generar lockfile de apps/web.
+
+Qué aprendí: Next.js App Router ofrece rutas por archivos, layouts compartidos y componentes servidor/cliente, a diferencia del laboratorio Vite CSR que requiere configurar navegación y carga manualmente. Se conserva Vite y se prepara Next.js para consumir la API docente v2, sin implementar backend ni autenticación todavía. Se utiliza params asíncrono y notFound para IDs inválidos; el 404 de héroes inexistentes queda para el paso 17. Referencia: https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes. Commit de estructura: `12f1b1d7fbfa689d5e2369941f159d4a19b500e5`.
+
+Pendiente: Ejecutar el generador en una carpeta temporal si se exige evidencia de create-next-app (no sobrescribir apps/web); instalar dependencias en apps/web, generar y versionar su lockfile, ejecutar dev/typecheck/build, comprobar /catalogo, /heroes/73, recarga directa y /heroes/0, ejecutar Vitest y editor docente. Registrar resultados reales.
 
 ## Módulo 4 · Arquitecturas de rendering
 

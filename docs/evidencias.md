@@ -296,10 +296,15 @@ Pendiente: Regenerar con `wat2wasm wasm/potencia.wat -o labs/vite/public/potenci
 
 ## Módulo 6 · Performance web
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Deduplicar cargas de catálogo, reutilizar éxito, invalidar y reintentar sin carreras; comparar rendimiento antes/después.
+
+Archivo y símbolo: `apps/web/lib/cacheCatalogo.ts` (crearCacheCatalogo), `apps/web/lib/catalogoPublico.ts` (cachePagina), `apps/web/app/catalogo/page.tsx`, `apps/web/app/catalogo/acciones.ts`, `apps/web/components/ActualizarCatalogo.tsx`, `apps/web/components/RetratoHeroe.tsx`, `apps/web/components/CatalogoCliente.tsx`, `tests/dominio/cacheCatalogo.test.mjs`, `docs/performance.md`.
+
+Prueba o captura: Node v22.16.0, `node --experimental-strip-types --test tests/dominio/cacheCatalogo.test.mjs` sobre copia local del módulo exacto y pruebas equivalentes: 5 aprobadas, 0 fallidas. `tsc --noEmit --strict --target ES2020 apps/web/lib/cacheCatalogo.ts` sin errores (TS 5.8.3). Medición controlada con carga simulada de 20 ms: dos lecturas simultáneas, una posterior y otra tras invalidar: sin caché 4 cargas y 61.03 ms; con caché 2 cargas y 40.78 ms. Una sola ejecución, no API real. npm view next falló EAI_AGAIN; no se ejecutó Next, Lighthouse, editor ni build.
+
+Qué aprendí: Conservar la promesa exitosa evita duplicar peticiones; comprobar identidad impide que un rechazo antiguo borre la nueva. Se usa caché pública por página limitada a 32 entradas por instancia, no privada ni distribuida. Actualizar invalida y revalida la ruta. Se añadió carga diferida de retratos atlas y dimensiones reservadas; no se recomprimieron imágenes. Lighthouse mide LCP, CLS y TBT de laboratorio; TBT no equivale a INP. Se documentó protocolo de tres corridas por versión y análisis de bundle, sin inventar resultados. Commits: `43c4736b2fbd5c8d49e8f973f7d85590ca7c59fd`, `8fd75d3fb98a81a84618202596f26f0fa5286007`, `355a028c669747a5348f016da113f7f549192849`, `18160621732adab01d7c37bdc7107e4e8a4c250e`.
+
+Pendiente: Comprobar editor, integración, typecheck/build, Network y registros de servidor, tres auditorías Lighthouse por versión, medianas y análisis real del bundle e imágenes; datos de campo LCP/INP/CLS si existen. Verificar funcionamiento del atlas y actualización SSR.
 
 ## Módulo 6 · Desarrollo asistido por IA
 

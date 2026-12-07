@@ -112,10 +112,15 @@ Pendiente: Ejecutar `npm run dev`, ralentizar Network, desmontar el catálogo du
 
 ## Módulo 5 · Gestión de estado global
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Gestionar el equipo con Context y reducer, separar estado remoto, local y URL, y mantener consistencia al guardar, eliminar y recargar.
+
+Archivo y símbolo: `packages/dominio/equipoReducer.ts` (`Accion`, `equipoReducer`), `packages/dominio/persistenciaEquipo.ts` (`recuperarEquipo`), `labs/vite/src/EquipoContext.tsx` (`EquipoProvider`, `useEquipo`) y `labs/vite/src/App.tsx` (`cambiarBusqueda`, equipo derivado del catálogo, acciones añadir, retirar y vaciar). El catálogo remoto sigue en useCatalogo; selección y avisos son locales, la búsqueda usa el parámetro q, y Context persiste IDs en localStorage.
+
+Prueba o captura: En una copia local de los módulos y pruebas, `node --experimental-strip-types --test tests/dominio/equipoReducer.test.mjs` con Node v22.16.0 dio 6 aprobadas y 0 fallidas: añadir sin mutar, retirar sin mutar, duplicados/límite, vaciar, recuperación tras serializar y retirar/vaciar, y datos persistidos inválidos. `tsc --noEmit --strict --target ES2020 --module ESNext --moduleResolution bundler --allowImportingTsExtensions packages/dominio/equipoReducer.ts packages/dominio/persistenciaEquipo.ts` con TypeScript 5.8.3 terminó sin errores. No se verificó localStorage real ni la interfaz; Git no pudo resolver github.com en el entorno de ejecución.
+
+Qué aprendí: Normalizar por IDs evita duplicar datos del servidor; coste, potencia y roles se derivan del catálogo actualizado. El reducer es puro y la persistencia se realiza mediante un efecto. Se eligió guardado automático local, sin implementar escritura en la API docente de solo lectura. Los IDs ausentes del catálogo se conservan y se pueden retirar explícitamente. La búsqueda usa replaceState y escucha popstate, sin generar una entrada de historial por tecla. Commits: `86cd909a5e952e0da1b9da8e95918628c72d4fd4` (reducer), `155cba89c17e08ff410cc57e8c2424e626e43a90` (recuperación), `bcabf95d8c6b21005de752148ee86a01230bb8a4` (Context), `9531c2399c1e0cc37444cb7a1af2f96c65fa1ca3` (interfaz), `5472cc50ab8fc7bed1337e7d8942c88270dbda46` (pruebas).
+
+Pendiente: Comprobar en el navegador reclutar, retirar, vaciar, recargar, persistencia real y búsqueda por URL; ejecutar el editor docente, `npm run typecheck` y `npm run build` del proyecto completo y registrar resultados reales.
 
 ## Módulo 5 · Formatos de intercambio
 

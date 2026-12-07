@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 import type { EstadoCarga } from "../../../packages/dominio/estado";
@@ -24,13 +24,30 @@ function Catalogo() {
   const url = (import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1") + "/catalogo";
   const { carga, objetivoPotencia, reintentar, cancelar } = useCatalogo(url);
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null);
-  const { equipo, dispatch } = useEquipo();
+  const { ids, dispatch, avisoGuardado } = useEquipo();
   const [rolesRequeridos, setRolesRequeridos] = useState<string[]>([]);
   const [avisoReclutamiento, setAvisoReclutamiento] = useState("");
-  const [busqueda, setBusqueda] = useState("");
+  const [busqueda, setBusqueda] = useState(() => new URLSearchParams(window.location.search).get("q") ?? "");
+  useEffect(() => {
+    const sincronizar = () => setBusqueda(new URLSearchParams(window.location.search).get("q") ?? "");
+    window.addEventListener("popstate", sincronizar);
+    return () => window.removeEventListener("popstate", sincronizar);
+  }, []);
+  function cambiarBusqueda(texto: string) {
+    const url = new URL(window.location.href);
+    if (texto) url.searchParams.set("q", texto);
+    else url.searchParams.delete("q");
+    window.history.replaceState(window.history.state, "", url);
+    setBusqueda(texto);
+  }
   const [misiones, setMisiones] = useState<EstadoCarga<{ id: number; nombre: string; presupuesto: number }[]> | null>(null);
   const [misionId, setMisionId] = useState<number | null>(null);
   const heroesFiltrados = carga.estado === "listo" ? filtrarHeroes(carga.datos, busqueda) : [];
+  const equipo = carga.estado === "listo" ? ids.flatMap(id => {
+    const heroe = carga.datos.find(item => item.id === id);
+    return heroe ? [heroe] : [];
+  }) : [];
+  const idsNoDisponibles = carga.estado === "listo" ? ids.filter(id => !equipo.some(heroe => heroe.id === id)) : [];
   const resumen = resumirEquipo(equipo);
   const potencia = resumen.potencia;
   const rolesDisponibles = carga.estado === "listo" ? [...new Set(carga.datos.map(heroe => heroe.rol))] : [];
@@ -51,34 +68,37 @@ function Catalogo() {
   }
 
   function manejarReclutamiento(heroe: Heroe) {
-    if (equipo.some(miembro => miembro.id === heroe.id)) {
+    if (ids.includes(heroe.id)) {
       setAvisoReclutamiento("Este héroe ya pertenece al equipo.");
       return;
     }
-    if (equipo.length >= 4) {
+    if (ids.length >= 4) {
       setAvisoReclutamiento("El equipo está completo: máximo 4 héroes.");
       return;
     }
     setSeleccionado(heroe);
-    dispatch({ tipo: "reclutar", heroe });
+    dispatch({ tipo: "añadir", id: heroe.id });
     setAvisoReclutamiento("");
   }
 
   return <>
     {carga.estado === "cargando" ? <div><p role="status">Buscando héroes y reglas…</p><button type="button" onClick={cancelar}>Cancelar carga</button></div> : carga.estado === "error" ? <div role="alert"><p>{carga.mensaje}</p><button onClick={reintentar}>Reintentar</button></div> : <>
       <h2>{carga.datos.length} héroes disponibles</h2>
-      <label>Buscar héroe por nombre <input type="search" value={busqueda} onChange={evento => setBusqueda(evento.currentTarget.value)} /></label>
+      <label>Buscar héroe por nombre <input type="search" value={busqueda} onChange={evento => cambiarBusqueda(evento.currentTarget.value)} /></label>
       <p role="status">{heroesFiltrados.length} de {carga.datos.length} héroes encontrados</p>
       {heroesFiltrados.length === 0 && <p>No se encontraron héroes.</p>}
       <p role="status">{seleccionado ? `Héroe seleccionado: ${seleccionado.nombre}` : "Ningún héroe seleccionado"}</p>
       <section aria-labelledby="titulo-equipo">
         <h2 id="titulo-equipo">Mi equipo</h2>
-        <p>Integrantes: {equipo.length} de 4</p>
+        <p>Integrantes: {ids.length} de 4</p>
+        {avisoGuardado && <p role="alert">{avisoGuardado}</p>}
+        <button type="button" onClick={() => { dispatch({ tipo: "vaciar" }); setSeleccionado(null); setAvisoReclutamiento(""); }} disabled={ids.length === 0}>Vaciar equipo</button>
+        {idsNoDisponibles.length > 0 && <div role="status"><p>Hay integrantes guardados que no aparecen en el catálogo actual. No se eliminan automáticamente; puedes retirarlos.</p><ul>{idsNoDisponibles.map(id => <li key={id}>Héroe #{id} no disponible <button type="button" onClick={() => dispatch({ tipo: "retirar", id })}>Retirar ID {id}</button></li>)}</ul></div>}
         <p>Coste total: {costeEquipo} créditos · Potencia: {potencia}</p>
         <p>Objetivo de práctica: {objetivoPotencia} · {potencia >= objetivoPotencia ? "Objetivo alcanzado" : "Objetivo pendiente"}</p>
         {avisoReclutamiento && <p role="alert">{avisoReclutamiento}</p>}
         <p>Roles: {resumen.roles.join(", ") || "Ninguno"}</p>
-        {equipo.length === 0 ? <p>Recluta héroes para formar tu equipo.</p> : <ul>{equipo.map(heroe => <li key={heroe.id}>{heroe.nombre} <button type="button" onClick={() => { dispatch({ tipo: "retirar", id: heroe.id }); setAvisoReclutamiento(""); }}>Retirar a {heroe.nombre}</button></li>)}</ul>}
+        {ids.length === 0 ? <p>Recluta héroes para formar tu equipo.</p> : <ul>{equipo.map(heroe => <li key={heroe.id}>{heroe.nombre} <button type="button" onClick={() => { dispatch({ tipo: "retirar", id: heroe.id }); if (seleccionado?.id === heroe.id) setSeleccionado(null); setAvisoReclutamiento(""); }}>Retirar a {heroe.nombre}</button></li>)}</ul>}
         <fieldset>
           <legend>Roles requeridos (prueba local)</legend>
           {rolesDisponibles.map(rol => <label key={rol}><input type="checkbox" checked={rolesRequeridos.includes(rol)} onChange={evento => {

@@ -25,7 +25,7 @@ const textos = {
 
 const alias = process.env.NEXO_ALIAS;
 const clave = process.env.NEXO_CLAVE;
-test.skip(!alias || !clave, "Define NEXO_ALIAS y NEXO_CLAVE con una cuenta de prueba propia.");
+
 
 async function ingresar(page: Page) {
   await page.goto("/ingresar");
@@ -39,6 +39,7 @@ async function ingresar(page: Page) {
 }
 
 test("flujo completo: crear, recuperar, editar y eliminar un equipo", async ({ page }) => {
+  test.skip(!alias || !clave, "Define NEXO_ALIAS y NEXO_CLAVE con una cuenta de prueba propia.");
   const nombre = `Prueba ${Date.now().toString(36)}`;
   const nuevoNombre = `${nombre} editado`;
 
@@ -97,4 +98,12 @@ test("flujo completo: crear, recuperar, editar y eliminar un equipo", async ({ p
     await page.getByRole("button", { name: textos.salir }).click();
     await expect(page.getByRole("link", { name: textos.ingresar })).toBeVisible();
   });
+});
+
+// Caso negativo: el contexto de navegador de cada test empieza sin sesión.
+test("sin sesión no se puede acceder a la gestión de equipos", async ({ page }) => {
+  await page.goto("/equipos");
+  await expect(page).toHaveURL(/\/ingresar(?:[/?#]|$)/);
+  await expect(page.getByLabel(textos.clave)).toBeVisible();
+  await expect(page.getByRole("button", { name: textos.guardarEquipo })).toHaveCount(0);
 });

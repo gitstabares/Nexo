@@ -308,10 +308,10 @@ Pendiente: Comprobar editor, integración, typecheck/build, Network y registros 
 
 ## Módulo 6 · Desarrollo asistido por IA
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: `packages/dominio/normalizarIds.ts`, `persistenciaEquipo.ts`, `tests/dominio/normalizarIds.test.mjs`, `docs/ia.md`.
+Prueba o captura: cinco pruebas preparadas; ejecución y editor pendientes de confirmar.
+Qué aprendí: rechazar coerción y duplicados; normalizar selección importada sin ocultar errores del formulario. Tres usos de IA documentados, dos con observaciones humanas comunicadas. Commit `ab1308457132226a31ed007337dad9664a38b3fc`.
+Pendiente: ejecutar pruebas y confirmar revisión humana.
 
 ## Módulo 6 · CI/CD y DevOps
 

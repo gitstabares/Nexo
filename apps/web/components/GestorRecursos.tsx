@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import type { FormEvent } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useSesion } from "../context/sesion";
 import * as api from "../lib/operaciones";
 
@@ -33,6 +33,7 @@ function listaValida(valor: unknown): Recurso[] {
 }
 
 function Gestor({ token, titulo, operaciones, ejemplo }: { token: string; titulo: string; operaciones: Operaciones; ejemplo: string }) {
+  const { limpiarSesion } = useSesion();
   const [lista, setLista] = useState<Recurso[]>([]);
   const [detalle, setDetalle] = useState<unknown>(null);
   const [id, setId] = useState<number | null>(null);
@@ -50,10 +51,13 @@ function Gestor({ token, titulo, operaciones, ejemplo }: { token: string; titulo
     operaciones.listar(token).then(valor => {
       if (vigente) setLista(listaValida(valor));
     }).catch(e => {
-      if (vigente) setError(e instanceof Error ? e.message : String(e));
+      if (vigente) {
+        if (e instanceof Error && "status" in e && e.status === 401) limpiarSesion(token);
+        setError(e instanceof Error ? e.message : String(e));
+      }
     }).finally(() => { if (vigente) setCargando(false); });
     return () => { vigente = false; };
-  }, [token, operaciones, intento]);
+  }, [token, operaciones, intento, limpiarSesion]);
 
   async function ejecutar(accion: () => Promise<unknown>, escritura = false) {
     if (bloqueo.current) return;
@@ -69,10 +73,12 @@ function Gestor({ token, titulo, operaciones, ejemplo }: { token: string; titulo
         try {
           setLista(listaValida(await operaciones.listar(token)));
         } catch (e) {
+          if (e instanceof Error && "status" in e && e.status === 401) limpiarSesion(token);
           setError("La escritura se completó, pero no se pudo recargar la lista: " + String(e));
         }
       }
     } catch (e) {
+      if (e instanceof Error && "status" in e && e.status === 401) limpiarSesion(token);
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       bloqueo.current = false;
@@ -126,7 +132,9 @@ function Gestor({ token, titulo, operaciones, ejemplo }: { token: string; titulo
 
 export function GestorRecursos() {
   const { sesion } = useSesion();
-  if (!sesion) return <p>Para gestionar recursos, <Link href="/ingresar">inicia sesión</Link>.</p>;
+  const router = useRouter();
+  useEffect(() => { if (!sesion) router.replace("/ingresar"); }, [sesion, router]);
+  if (!sesion) return <p role="status">Redirigiendo al acceso…</p>;
   return <div key={sesion.token}>
     <Gestor token={sesion.token} titulo="Equipos" operaciones={equipos} ejemplo={'{"nombre":"Mi equipo","integrantes":[1]}'} />
     <Gestor token={sesion.token} titulo="Asignaciones" operaciones={asignaciones} ejemplo="{}" />

@@ -224,10 +224,15 @@ Pendiente: Confirmar cuerpos de asignación con la guía, ejecutar editor docent
 
 ## Módulo 5 · Autenticación y autorización
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Consumir registro, login, me y logout; conservar token en memoria, manejar carga y errores, limpiar sesión ante 401 y comprobar revocación.
+
+Archivo y símbolo: `apps/web/lib/autenticacion.ts` (cuatro métodos), `apps/web/context/sesion.tsx` (SesionProveedor, useSesion), `apps/web/app/ingresar/page.tsx` (formulario), `apps/web/components/Cabecera.tsx` (Salir), `apps/web/components/GestorRecursos.tsx` y `FormularioEquipo.tsx` (401), `apps/web/app/coordinacion/page.tsx` (rol), `tests/dominio/autenticacion.vitest.test.ts`.
+
+Prueba o captura: Se ejecutó `node --experimental-strip-types --test /tmp/nexo-auth19/test.mjs` con Node v22.16.0 sobre copia funcionalmente equivalente del módulo: 9 aprobadas, 0 fallidas. Registro, login, me, logout sin JSON, errores HTTP 400/401/403/409 y red en los cuatro métodos. Se preparó además una prueba Vitest de revocación simulada, no ejecutada. No se ejecutaron Vitest, editor docente, navegador, typecheck ni build, ni peticiones reales de registro/login/logout. La guía docente no fue accesible desde la consulta web.
+
+Qué aprendí: El token se mantiene en Context exclusivamente en memoria; al recargar se exige ingresar de nuevo. Un 401 de las operaciones privadas implementadas limpia solo la sesión del token afectado, y un error de red al salir conserva la sesión para reintentar. El rol viene de la API y la restricción de interfaz no reemplaza la autorización del servidor. Se consulta me al guardar sesión; el formulario completo de validación queda para paso 20. Commits: `1257fdf5d6903908da479eddf1fa5645f558d3d7` (servicios), `311ec85525da29eb1f83f687b357a12ac6635178` (Context), `beef907486c83fd15f415296fec443221756ad8d` (acceso), `9386f983f8e2cbd49d1c8001272e16ac76430118` (logout), `c1c50580f9470e11765446b0b2e0b1fb20a83da7` (pruebas).
+
+Pendiente: Ejecutar Vitest, editor docente, typecheck/build y navegador. Con cuenta de prueba propia, comprobar GET /equipos con token válido, POST /auth/logout y nuevo GET /equipos con el mismo token revocado (esperado 401); no registrar token ni clave en evidencias. Verificar fallo de red al salir y permisos de coordinación reales.
 
 ## Módulo 5 · Formularios complejos
 

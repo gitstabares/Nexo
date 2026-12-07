@@ -9,7 +9,7 @@ import { crearEquipo } from "../lib/servicios";
 
 export function FormularioEquipo() {
   const { ids } = useEquipo();
-  const { sesion } = useSesion();
+  const { sesion, limpiarSesion } = useSesion();
   const [nombre, setNombre] = useState("");
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState("");
@@ -28,6 +28,7 @@ export function FormularioEquipo() {
       await crearEquipo(sesion.token, datos);
       setResultado("Equipo guardado: " + datos.nombre);
     } catch (e) {
+      if (e instanceof Error && "status" in e && e.status === 401) limpiarSesion(sesion.token);
       setError((e instanceof Error ? e.message : String(e)) + ". Comprueba si se guardó antes de reintentar.");
     } finally {
       ocupado.current = false;

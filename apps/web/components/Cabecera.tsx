@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useState, useRef } from "react";
+import { cerrarSesion } from "../lib/autenticacion";
 import { usePathname } from "next/navigation";
 import { useSesion } from "../context/sesion";
 
@@ -13,7 +15,27 @@ const enlaces = [
 
 export function Cabecera() {
   const ruta = usePathname();
-  const { sesion } = useSesion();
+  const { sesion, limpiarSesion, avisoSesion } = useSesion();
+  const [saliendo, setSaliendo] = useState(false);
+  const [error, setError] = useState("");
+  const bloqueo = useRef(false);
+  async function salir() {
+    if (!sesion || bloqueo.current) return;
+    const token = sesion.token;
+    bloqueo.current = true;
+    setSaliendo(true);
+    setError("");
+    try {
+      await cerrarSesion(token);
+      limpiarSesion(token);
+    } catch (e) {
+      if (e instanceof Error && "status" in e && e.status === 401) limpiarSesion(token);
+      else setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      bloqueo.current = false;
+      setSaliendo(false);
+    }
+  }
   const actual = (href: string) => (ruta === href ? "page" : undefined);
 
   return (
@@ -36,11 +58,12 @@ export function Cabecera() {
       {sesion ? (
         <div className="sesion-app">
           <span>{sesion.usuario.usuario}</span>
-          {/* Paso 19: llama a cerrarSesion(sesion.token) y después a limpiarSesion().
-              Si falla la red, muestra el error y permite reintentar. */}
-          <button type="button" className="boton-primario" disabled>
-            Salir
+          <button type="button" className="boton-primario" disabled={saliendo} onClick={salir}>
+            {saliendo ? "Saliendo…" : "Salir"}
           </button>
+          {saliendo && <p role="status">Cerrando sesión…</p>}
+          {error && <p role="alert">{error}. Puedes reintentar con Salir.</p>}
+          {avisoSesion && <p role="alert">{avisoSesion}</p>}
         </div>
       ) : (
         <Link href="/ingresar" className="boton-primario">

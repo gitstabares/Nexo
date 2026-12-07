@@ -1,63 +1,35 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 import type { EstadoCarga } from "../../../packages/dominio/estado";
-import { cargarJSON } from "../../../packages/dominio/cargar";
-import { validarCatalogo } from "../../../packages/dominio/catalogo";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { etiquetaMision } from "../../../packages/dominio/etiqueta";
-import { reclutar, sumarCreditos } from "../../../packages/dominio/reclutar";
-import { catalogoInvalido, catalogoValido } from "./fixtures/catalogo";
+import { sumarCreditos } from "../../../packages/dominio/reclutar";
+import { useCatalogo } from "./useCatalogo";
+import { EquipoProvider, useEquipo } from "./EquipoContext";
 
 export function App() {
-  const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({ estado: "cargando" });
+  const [mostrarCatalogo, setMostrarCatalogo] = useState(true);
+  return <EquipoProvider>
+    <main>
+      <header><p>RETO 04 / MI LABORATORIO</p><h1>NEXO · Central de héroes</h1><p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p></header>
+      <button type="button" onClick={() => setMostrarCatalogo(actual => !actual)}>{mostrarCatalogo ? "Desmontar catálogo" : "Montar catálogo"}</button>
+      {mostrarCatalogo ? <Catalogo /> : <p role="status">Catálogo desmontado. Las peticiones pendientes se cancelan; el equipo se conserva.</p>}
+    </main>
+  </EquipoProvider>;
+}
+
+function Catalogo() {
+  const url = (import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1") + "/catalogo";
+  const { carga, objetivoPotencia, reintentar, cancelar } = useCatalogo(url);
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null);
-  const [equipo, setEquipo] = useState<Heroe[]>([]);
+  const { equipo, dispatch } = useEquipo();
   const [rolesRequeridos, setRolesRequeridos] = useState<string[]>([]);
   const [avisoReclutamiento, setAvisoReclutamiento] = useState("");
   const [busqueda, setBusqueda] = useState("");
   const [misiones, setMisiones] = useState<EstadoCarga<{ id: number; nombre: string; presupuesto: number }[]> | null>(null);
   const [misionId, setMisionId] = useState<number | null>(null);
-  const [intento, setIntento] = useState(0);
-  const [objetivoPotencia, setObjetivoPotencia] = useState(200);
-  const peticionActual = useRef<AbortController | null>(null);
-  useEffect(() => {
-    const controller = new AbortController();
-    peticionActual.current = controller;
-    setCarga({ estado: "cargando" });
-    const fixture = import.meta.env.DEV ? new URLSearchParams(window.location.search).get("fixture") : null;
-    const obtenerCatalogo: Promise<unknown> = fixture === "invalido"
-      ? Promise.resolve(catalogoInvalido)
-      : fixture === "valido"
-        ? Promise.resolve(catalogoValido)
-        : cargarJSON<unknown>((import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1") + "/catalogo", controller.signal);
-    Promise.all([
-      obtenerCatalogo,
-      cargarJSON<unknown>(import.meta.env.BASE_URL + "reglas-practica.json", controller.signal),
-    ])
-      .then(([datos, reglas]) => {
-        const heroes = validarCatalogo(datos);
-        if (typeof reglas !== "object" || reglas === null || !("objetivoPotencia" in reglas) ||
-            typeof reglas.objetivoPotencia !== "number" || !Number.isFinite(reglas.objetivoPotencia) || reglas.objetivoPotencia < 0) {
-          throw new Error("Reglas de práctica inválidas");
-        }
-        if (!controller.signal.aborted) {
-          setObjetivoPotencia(reglas.objetivoPotencia);
-          setCarga({ estado: "listo", datos: heroes });
-        }
-      })
-      .catch((e: unknown) => {
-        if (!controller.signal.aborted) {
-          setCarga({ estado: "error", mensaje: e instanceof Error ? e.message : String(e) });
-          controller.abort();
-        }
-      });
-    return () => {
-      controller.abort();
-      if (peticionActual.current === controller) peticionActual.current = null;
-    };
-  }, [intento]);
   const heroesFiltrados = carga.estado === "listo" ? filtrarHeroes(carga.datos, busqueda) : [];
   const resumen = resumirEquipo(equipo);
   const potencia = resumen.potencia;
@@ -78,14 +50,6 @@ export function App() {
     }
   }
 
-  function cancelarCarga() {
-    const controller = peticionActual.current;
-    if (controller && !controller.signal.aborted) {
-      controller.abort();
-      setCarga({ estado: "error", mensaje: "Petición cancelada por el usuario." });
-    }
-  }
-
   function manejarReclutamiento(heroe: Heroe) {
     if (equipo.some(miembro => miembro.id === heroe.id)) {
       setAvisoReclutamiento("Este héroe ya pertenece al equipo.");
@@ -96,13 +60,12 @@ export function App() {
       return;
     }
     setSeleccionado(heroe);
-    setEquipo(actual => reclutar(actual, heroe));
+    dispatch({ tipo: "reclutar", heroe });
     setAvisoReclutamiento("");
   }
 
-  return <main>
-    <header><p>RETO 04 / MI LABORATORIO</p><h1>NEXO · Central de héroes</h1><p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p></header>
-    {carga.estado === "cargando" ? <div><p role="status">Buscando héroes y reglas…</p><button type="button" onClick={cancelarCarga}>Cancelar carga</button></div> : carga.estado === "error" ? <div role="alert"><p>{carga.mensaje}</p><button onClick={() => setIntento(n => n + 1)}>Reintentar</button></div> : <>
+  return <>
+    {carga.estado === "cargando" ? <div><p role="status">Buscando héroes y reglas…</p><button type="button" onClick={cancelar}>Cancelar carga</button></div> : carga.estado === "error" ? <div role="alert"><p>{carga.mensaje}</p><button onClick={reintentar}>Reintentar</button></div> : <>
       <h2>{carga.datos.length} héroes disponibles</h2>
       <label>Buscar héroe por nombre <input type="search" value={busqueda} onChange={evento => setBusqueda(evento.currentTarget.value)} /></label>
       <p role="status">{heroesFiltrados.length} de {carga.datos.length} héroes encontrados</p>
@@ -115,7 +78,7 @@ export function App() {
         <p>Objetivo de práctica: {objetivoPotencia} · {potencia >= objetivoPotencia ? "Objetivo alcanzado" : "Objetivo pendiente"}</p>
         {avisoReclutamiento && <p role="alert">{avisoReclutamiento}</p>}
         <p>Roles: {resumen.roles.join(", ") || "Ninguno"}</p>
-        {equipo.length === 0 ? <p>Recluta héroes para formar tu equipo.</p> : <ul>{equipo.map(heroe => <li key={heroe.id}>{heroe.nombre} <button type="button" onClick={() => { setEquipo(actual => actual.filter(miembro => miembro.id !== heroe.id)); setAvisoReclutamiento(""); }}>Retirar a {heroe.nombre}</button></li>)}</ul>}
+        {equipo.length === 0 ? <p>Recluta héroes para formar tu equipo.</p> : <ul>{equipo.map(heroe => <li key={heroe.id}>{heroe.nombre} <button type="button" onClick={() => { dispatch({ tipo: "retirar", id: heroe.id }); setAvisoReclutamiento(""); }}>Retirar a {heroe.nombre}</button></li>)}</ul>}
         <fieldset>
           <legend>Roles requeridos (prueba local)</legend>
           {rolesDisponibles.map(rol => <label key={rol}><input type="checkbox" checked={rolesRequeridos.includes(rol)} onChange={evento => {
@@ -139,5 +102,5 @@ export function App() {
       </section>
       <div className="catalogo">{heroesFiltrados.map(heroe => <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={manejarReclutamiento} />)}</div>
     </>}
-  </main>;
+  </>;
 }

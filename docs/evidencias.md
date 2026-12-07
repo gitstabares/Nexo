@@ -100,10 +100,15 @@ Pendiente: Ejecutar `npm run dev`, ralentizar la red desde Network, cancelar una
 
 ## Módulo 4 · Hooks desde cero
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Implementar estado, efectos con limpieza, useReducer, Context y hooks propios; demostrar cancelación al desmontar el catálogo y justificar cualquier memoización mediante medición.
+
+Archivo y símbolo: `labs/vite/src/useCatalogo.ts` (`useCatalogo`, `reintentar`, `cancelar`), `packages/dominio/equipoReducer.ts` (`equipoReducer`, `AccionEquipo`), `labs/vite/src/EquipoContext.tsx` (`EquipoProvider`, `useEquipo`), `labs/vite/src/App.tsx` (`App`, `Catalogo`, montaje condicional) y `tests/dominio/equipoReducer.test.mjs`. El catálogo consume el hook y conserva validación Zod, fixtures, carga concurrente y reintento. El proveedor permanece montado al desmontar el catálogo para conservar el equipo.
+
+Prueba o captura: Se ejecutó `node --experimental-strip-types --test tests/dominio/equipoReducer.test.mjs` en una copia local con Node v22.16.0: 3 aprobadas, 0 fallidas (reclutamiento inmutable, duplicados/límite, retirada). La comprobación `tsc --noEmit --strict --target ES2020 --module ESNext --moduleResolution bundler --allowImportingTsExtensions packages/dominio/equipoReducer.ts` con TypeScript 5.8.3 terminó sin errores. No se ejecutó la interfaz ni el editor docente: Git no pudo resolver github.com. La cancelación al desmontar queda implementada, no comprobada en Network en este paso.
+
+Qué aprendí: useEffect limpia las peticiones con AbortController y evita actualizar el estado tras cancelar; useRef conserva el controlador activo; el contador de intento vuelve a disparar el efecto. useReducer centraliza transiciones puras del equipo y Context comparte estado y dispatch. No se añade memoización sin mediciones de React Profiler. Commits: `dc008c6be06102637438326945fd52d6e00a2376` (hook), `81df49dc11e4f277bcca6fbb7b5f2cae08e31c83` (reducer), `e5af8af5a49ae546f381ff2bc2093c48c5bd3a0b` (Context), `9fee10c7f4ce4f3834ac483b24dda59ec69bde02` (pruebas), `571c88b5df68a2a6514968b8fd8317f32dde0731` (integración).
+
+Pendiente: Ejecutar `npm run dev`, ralentizar Network, desmontar el catálogo durante una petición y verificar cancelación; remontar y verificar nueva carga, cancelar manualmente y reintentar, comprobar persistencia del equipo durante el desmontaje, ejecutar `npm run typecheck` y `npm run build`. Registrar resultados reales.
 
 ## Módulo 5 · Gestión de estado global
 

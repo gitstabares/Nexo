@@ -184,10 +184,15 @@ Pendiente: Ejecutar el generador en una carpeta temporal si se exige evidencia d
 
 ## Módulo 4 · Arquitecturas de rendering
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Cargar el catálogo en servidor con no-store, normalizar URL y propagar errores; demostrar SSG, SSR, RSC y CSR y explicar HTML e hidratación.
+
+Archivo y símbolo: `apps/web/lib/catalogoServidor.ts` (`cargarCatalogoServidor`), `apps/web/app/catalogo/page.tsx` (RSC/SSR), `apps/web/components/CatalogoCliente.tsx` (filtros hidratados y URL), `apps/web/app/informacion/page.tsx` (SSG), `apps/web/components/PlanificadorCliente.tsx` (CSR), `apps/web/context/equipo.tsx` (reducer), `apps/web/app/formacion/[id]/page.tsx`, `apps/web/components/Cabecera.tsx` y `tests/dominio/catalogoServidor.vitest.test.ts`. Se conservan loading.tsx y error.tsx del paso 15.
+
+Prueba o captura: En copia local de cargarCatalogoServidor se ejecutaron cuatro pruebas equivalentes con node:test y Node v22.16.0: 4 aprobadas, 0 fallidas (URL con/sin barra, no-store, JSON recibido, HTTP 503 y propagación del mismo error de red). `tsc --noEmit --strict --target ES2020` sobre el módulo terminó sin errores con TS 5.8.3. `npm view next version --fetch-retries=0 --fetch-timeout=5000` falló con EAI_AGAIN. No se ejecutaron Vitest, editor docente, Next build ni navegador; tampoco se verificó la forma real de la respuesta v2.
+
+Qué aprendí: SSG genera información al compilar; SSR solicita catálogo en servidor por petición con no-store; RSC separa carga y validación del código cliente. El HTML inicial del catálogo debe contener nombres, roles y costes; los filtros se hidratan y operan sobre props. Formación renderiza un aviso inicial y obtiene datos en useEffect, con limpieza y reintento. El layout tiene también componentes cliente incluso en la página estática. Se decidió agregar /informacion, reutilizar Zod y reducer, y mantener pendientes las operaciones remotas y la integración completa de misiones. Referencias: https://nextjs.org/docs/app/api-reference/functions/fetch y https://nextjs.org/docs/app/getting-started/server-and-client-components. Commits: `59316fc2cab6eb1fb39e625197a9d001d488498a` (carga), `4a0baf0585649ea9724e5d2e0291b917dfbe3543` (SSR), `113d56f2754c29776f9b2a2d4685c13ba91ab80d` (SSG), `8a16d55a2bafe9436cc9db02c62da20e016a4249` (CSR), `d087dd9a947b25e4f5294bceadd09a31f94c6281` (reducer), `bf715aa1912fe631f6f95a925d98941db9991ba0` (Vitest).
+
+Pendiente: Instalar dependencias, ejecutar Vitest y editor docente, build y typecheck de Next.js; verificar salida estática/dinámica, HTML de respuesta completo, filtros sin nueva petición de catálogo, Network del planificador, carga/error/reintento, contrato de API v2 y registro de resultados reales.
 
 ## Módulo 5 · Servicios web
 

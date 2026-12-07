@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { serializarFiltros, leerFiltros, validarFormularioFiltros } from "../../../packages/dominio/filtros";
 import type { Heroe } from "../../../packages/dominio/tipos";
+import { EstadoCatalogo } from "./EstadoCatalogo";
+import { Aviso, Dialogo, Filtros } from "./ui";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
@@ -25,6 +27,7 @@ export function App() {
 function Catalogo() {
   const url = (import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1") + "/catalogo";
   const { carga, objetivoPotencia, reintentar, cancelar } = useCatalogo(url);
+  const [confirmarVaciado, setConfirmarVaciado] = useState(false);
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null);
   const { ids, dispatch, avisoGuardado } = useEquipo();
   const [rolesRequeridos, setRolesRequeridos] = useState<string[]>([]);
@@ -104,31 +107,25 @@ function Catalogo() {
   }
 
   return <>
-    {carga.estado === "cargando" ? <div><p role="status">Buscando héroes y reglas…</p><button type="button" onClick={cancelar}>Cancelar carga</button></div> : carga.estado === "error" ? <div role="alert"><p>{carga.mensaje}</p><button onClick={reintentar}>Reintentar</button></div> : <>
+    {carga.estado !== "listo" ? <>
+      <EstadoCatalogo estado={carga.estado} heroes={[]} error={carga.estado === "error" ? carga.mensaje : undefined} onReintentar={reintentar} onSeleccionar={() => {}} />
+      {carga.estado === "cargando" && <button type="button" onClick={cancelar}>Cancelar carga</button>}
+    </> : <>
       <h2>{carga.datos.length} héroes disponibles</h2>
-      <form onSubmit={enviarFiltros}>
-        <label>Buscar héroe por nombre <input name="nombre" type="search" maxLength={120} value={borrador.nombre} onChange={evento => { const nombre = evento.currentTarget.value; setBorrador(actual => ({ ...actual, nombre })); }} /></label>
-        <label>Rol <select name="rol" value={borrador.rol} onChange={evento => { const rol = evento.currentTarget.value; setBorrador(actual => ({ ...actual, rol })); }}>
-          <option value="">Todos los roles</option>
-          {borrador.rol && !rolesDisponibles.includes(borrador.rol) && <option value={borrador.rol}>{borrador.rol} (no disponible)</option>}
-          {rolesDisponibles.map(rol => <option key={rol} value={rol}>{rol}</option>)}
-        </select></label>
-        <button type="submit">Aplicar filtros</button>
-        <button type="button" onClick={() => aplicarFiltros({ nombre: "", rol: "" })}>Limpiar filtros</button>
-        {errorFiltros && <p role="alert">{errorFiltros}</p>}
-      </form>
+      <Filtros valores={borrador} roles={rolesDisponibles} onChange={setBorrador} onSubmit={enviarFiltros} onLimpiar={() => aplicarFiltros({ nombre: "", rol: "" })} error={errorFiltros} />
       <p role="status">{heroesFiltrados.length} de {carga.datos.length} héroes encontrados</p>
-      {heroesFiltrados.length === 0 && <p>No se encontraron héroes.</p>}
+      <EstadoCatalogo estado="listo" heroes={heroesFiltrados} onReintentar={reintentar} onSeleccionar={id => setSeleccionado(carga.datos.find(heroe => heroe.id === id) ?? null)} />
       <p role="status">{seleccionado ? `Héroe seleccionado: ${seleccionado.nombre}` : "Ningún héroe seleccionado"}</p>
       <section aria-labelledby="titulo-equipo">
         <h2 id="titulo-equipo">Mi equipo</h2>
         <p>Integrantes: {ids.length} de 4</p>
-        {avisoGuardado && <p role="alert">{avisoGuardado}</p>}
-        <button type="button" onClick={() => { dispatch({ tipo: "vaciar" }); setSeleccionado(null); setAvisoReclutamiento(""); }} disabled={ids.length === 0}>Vaciar equipo</button>
+        {avisoGuardado && <Aviso error>{avisoGuardado}</Aviso>}
+        <button type="button" aria-disabled={ids.length === 0} onClick={() => { if (ids.length > 0) setConfirmarVaciado(true); }}>Vaciar equipo</button>
+        <Dialogo abierto={confirmarVaciado} titulo="¿Vaciar equipo?" onCerrar={() => setConfirmarVaciado(false)} onConfirmar={() => { dispatch({ tipo: "vaciar" }); setSeleccionado(null); setAvisoReclutamiento(""); setConfirmarVaciado(false); }}>Se retirarán todos los integrantes del equipo guardado.</Dialogo>
         {idsNoDisponibles.length > 0 && <div role="status"><p>Hay integrantes guardados que no aparecen en el catálogo actual. No se eliminan automáticamente; puedes retirarlos.</p><ul>{idsNoDisponibles.map(id => <li key={id}>Héroe #{id} no disponible <button type="button" onClick={() => dispatch({ tipo: "retirar", id })}>Retirar ID {id}</button></li>)}</ul></div>}
         <p>Coste total: {costeEquipo} créditos · Potencia: {potencia}</p>
         <p>Objetivo de práctica: {objetivoPotencia} · {potencia >= objetivoPotencia ? "Objetivo alcanzado" : "Objetivo pendiente"}</p>
-        {avisoReclutamiento && <p role="alert">{avisoReclutamiento}</p>}
+        {avisoReclutamiento && <Aviso error>{avisoReclutamiento}</Aviso>}
         <p>Roles: {resumen.roles.join(", ") || "Ninguno"}</p>
         {ids.length === 0 ? <p>Recluta héroes para formar tu equipo.</p> : <ul>{equipo.map(heroe => <li key={heroe.id}>{heroe.nombre} <button type="button" onClick={() => { dispatch({ tipo: "retirar", id: heroe.id }); if (seleccionado?.id === heroe.id) setSeleccionado(null); setAvisoReclutamiento(""); }}>Retirar a {heroe.nombre}</button></li>)}</ul>}
         <fieldset>

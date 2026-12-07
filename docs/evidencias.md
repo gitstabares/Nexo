@@ -136,10 +136,15 @@ Pendiente: Verificar en navegador el formulario, filtros compartibles, recarga, 
 
 ## Módulo 4 · Componentes UI modernos
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Implementar EstadoCatalogo con carga, error, vacío y lista accesibles; reutilizar tarjeta, filtros, formulario, aviso y diálogo; comprobar teclado, foco, contraste y diseño a 360, 768 y 1440 px.
+
+Archivo y símbolo: `labs/vite/src/EstadoCatalogo.tsx` (`Props`, `EstadoCatalogo`), `labs/vite/src/ui.tsx` (`Aviso`, `Formulario`, `Filtros`, `Dialogo`), `labs/vite/src/TarjetaHeroe.tsx` (tarjeta existente reutilizada), `labs/vite/src/tokens.css`, `labs/vite/src/style.css`, `labs/vite/src/App.tsx` y `tests/ui/estadoCatalogo.test.mjs`. El catálogo usa los cuatro estados reales y botones por ID; los filtros conservan FormData y URL; el diálogo confirma el vaciado del equipo.
+
+Prueba o captura: Se prepararon cuatro pruebas de HTML y callbacks mediante `npm run test:ui`. No se ejecutaron: el entorno no tiene React ni ReactDOM instalados y `git ls-remote` falló por DNS de github.com. No se pulsó Comprobar mi código en el editor docente. Revisión estática: botones nativos, role=status/alert, foco visible, diálogo modal con Escape y devolución de foco, rejilla de 1/2/4 columnas a 360/768/1440 px. No se verificó el comportamiento real en navegador.
+
+Qué aprendí: El renderizado condicional separa los estados y los callbacks deben pasarse como funciones (https://react.dev/learn/conditional-rendering y https://react.dev/learn/responding-to-events). Se conservaron las props del ejercicio y se usaron botones nativos; el diálogo utiliza showModal y foco inicial en Cancelar, con restauración al cerrar. Se decidió conservar la paleta original mediante tokens CSS y añadir confirmación antes de vaciar el equipo. Commits: `c0b2562fb169781030c1a29ef36b1f079e7d27d0` (EstadoCatalogo), `40b5d33eadb2c3d3ffa4b3645739771acda4e64f` (UI), `fc6afc375b68eef4818ec0a3f3be8da6c234ee68` (tokens), `333af96582e008adc69355918475d58a3e9147ad` (integración), `b99402ef344b5e0f5a717c133ff746e15e25b701` (CSS), `d1c4df0708d90a83eabe37e8ed1dcef6a45d35e4` (comando de pruebas).
+
+Pendiente: Pegar EstadoCatalogo en editor docente y ejecutar Comprobar mi código; instalar dependencias y ejecutar `npm run test:ui`, `npm run typecheck` y `npm run build`; comprobar los cuatro estados, ratón, Tab, Enter, Espacio, Escape, foco, contraste y ausencia de desbordamiento a 360, 768 y 1440 px. Registrar resultados reales.
 
 ## Módulo 3 · Tooling y flujo de desarrollo
 

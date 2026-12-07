@@ -420,3 +420,15 @@ Prueba o captura: comprobación estática mediante JavaScript de todas las refer
 Qué aprendí: separar reglas base de distribución evita duplicaciones y permite que el mismo botón herede el acento dorado. Se conserva CSS específico para rejillas, controles, retratos, alertas y diálogo; se distinguen botones secundarios y primarios. Se conserva mínimo táctil de 44px y breakpoints estructurales en px. Referencias: https://developer.mozilla.org/es/docs/Web/CSS/:focus-visible y https://developer.mozilla.org/es/docs/Web/CSS/@media/prefers-reduced-motion .
 
 Pendiente: confirmar aprobación del editor docente, verificar navegador con Tab y preferencias de movimiento reducido, comprobar acento verde #c9ee85 y dorado #dfc48a, comprobar tamaño de fuente predeterminado 20px (texto base 20px, espacio-5 30px), probar catálogo a 360/768/1440px, diálogo y formularios. No se acredita descarga de fuentes ni se ha migrado Next.js todavía.
+
+## Módulo 6 · Contraste comprobable de la paleta
+
+Requisito: calcular luminancia relativa y contraste WCAG 2.2 sin librerías, validar hexadecimales y proteger los pares semánticos de la paleta.
+
+Archivo y símbolo: `packages/estilos/contraste.ts` (luminancia, contraste, cumpleAA), `tests/contraste.test.ts` (resuelve los tokens de primitivos.css y semanticos.css, incluida formación), `vitest.config.ts` (incluye el archivo solicitado), `tsconfig.json` (incluye TypeScript de estilos). Commits `82b944dd2c6a0c075054cf4e50fb8c85c9c879c6` y `f35c879fb9d807055ce51371e13ac7339bb12122`.
+
+Prueba o captura: cálculo numérico en JavaScript: texto/superficie 14.03, suave/superficie 9.98, tenue/superficie 7.51, lima/fondo 13.82, texto sobre lima 12.43, texto sobre oro 9.61, oro/fondo 10.68. Borde/fondo 1.71, borde fuerte/fondo 4.74 y borde fuerte/superficie 4.21. Gris #777777 sobre blanco 4.48. Caso #6e7978 sobre blanco: razón 4.4975956603938485, se muestra 4.50 pero no cumple AA. Las 17 pruebas Vitest están preparadas; ejecución del nuevo CI pendiente de confirmación.
+
+Qué aprendí: linealizar sRGB antes de ponderar los canales, calcular razón simétrica y redondear solo para presentación; comparar el valor sin redondear para AA según WCAG 2.2. El borde decorativo #304243 no alcanza 3:1 sobre el fondo #0c181a; los campos necesitan un límite identificable cuando ese borde aporta información visual necesaria. Por ello usan --color-borde-fuerte (#6d897a), que supera 3:1 tanto sobre fondo como sobre superficie. El criterio 1.4.11 para componentes no es el umbral 4.5:1 para texto normal. Referencias: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html ; https://www.w3.org/TR/WCAG22/#dfn-relative-luminance ; https://www.w3.org/TR/WCAG22/#non-text-contrast .
+
+Pendiente: ejecutar Comprobar mi código, confirmar nuevo CI y verificar contraste computado en la interfaz real, foco y estados interactivos. Estos pares opacos no certifican toda la accesibilidad de la aplicación.

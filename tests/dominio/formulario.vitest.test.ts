@@ -10,7 +10,7 @@ describe("formulario de equipo", () => {
     form.append("integrantes", "9");
     expect(leerFormulario(form)).toEqual({ success: true, data: { nombre: "Equipo norte", integrantes: [2, 9] } });
   });
-  it.each([[1, 2], [1, 2, 3, 4]])("acepta límites de integrantes %j", (...integrantes) => {
+  it.each([[1, 2], [1, 2, 3, 4]].map(ids => [ids]))("acepta límites de integrantes %j", integrantes => {
     expect(equipoSchema.safeParse({ nombre: "Norte", integrantes }).success).toBe(true);
   });
   it.each([[1], [1, 2, 3, 4, 5], [2, 2], [0, 2], [-1, 2], [1.5, 2], [NaN, 2]].map(ids => [ids]))("rechaza integrantes %j", integrantes => {

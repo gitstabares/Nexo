@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { EstadoCatalogo } from "../../labs/vite/src/EstadoCatalogo.tsx";
+import { EstadoCatalogo } from "../../.tmp-ui/EstadoCatalogo.js";
 
 const base = { estado: "listo", heroes: [], onReintentar: () => {}, onSeleccionar: () => {} };
 const html = props => renderToStaticMarkup(React.createElement(EstadoCatalogo, { ...base, ...props }));

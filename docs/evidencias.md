@@ -322,10 +322,13 @@ Pendiente:
 
 ## Módulo 6 · Despliegue en producción
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: `scripts/comprobarPublicacion.ts` (comprobarPublicacion), `scripts/publicacion.mjs` (CLI), `tests/dominio/publicacion.test.mjs` y `docs/despliegue.md`.
+
+Prueba o captura: 8 pruebas Node v22.16.0 sobre copias exactas, 8 aprobadas y 0 fallidas; typecheck estricto del módulo sin errores. HTTP simulado; no certifica publicación. Commit del módulo `ff8a9de7886b96cca9cedc050dcdd13f988f565d`.
+
+Qué aprendí: fetch conserva status HTTP aunque no sea 200; se captura red por petición para no perder la otra respuesta. CLI devuelve código no cero ante fallo. Vercel requiere apps/web y acceso a dominio compartido. Se conserva el bloqueo de publicación hasta checks verdes; PR #29 abierto, sin conexión Vercel confirmada. La guía docente no estuvo accesible.
+
+Pendiente: editor docente, resolver CI, conectar Vercel, publicar y registrar URL/commit reales, humo, login/CRUD/rutas y ensayo de rollback.
 
 ## Módulo 6 · Profesionalización frontend
 

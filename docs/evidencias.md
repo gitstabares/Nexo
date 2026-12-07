@@ -76,10 +76,15 @@ Pendiente: Comprobar en el navegador el reclutamiento, los avisos y la suma de c
 
 ## Módulo 3 · JavaScript moderno
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Separar módulos ES, utilizar destructuring, optional chaining, nullish coalescing e import dinámico con un propósito verificable.
+
+Archivo y símbolo: `packages/dominio/etiqueta.ts` (`etiquetaMision`), `labs/vite/src/misionesDemo.ts` (`misionesDemo`), `labs/vite/src/App.tsx` (`cargarMisiones`, `misiones?.estado`, `etiqueta`) y `tests/dominio/etiqueta.test.mjs`. La sección Misión de práctica muestra nombre, presupuesto y saldo; el botón Cargar misiones de práctica solicita el módulo dinámicamente y permite elegir escenarios locales.
+
+Prueba o captura: Sobre una copia local del módulo y las pruebas, `node --experimental-strip-types --test tests/dominio/etiqueta.test.mjs` con Node v22.16.0 dio 5 aprobadas y 0 fallidas: misión ausente, presupuesto cero, nombre vacío, propiedades nulas y propiedades ausentes. `tsc --noEmit --strict --target ES2020 packages/dominio/etiqueta.ts` con TypeScript 5.8.3 terminó sin errores. La interfaz real, el editor docente y la descarga del módulo en Network no se comprobaron.
+
+Qué aprendí: El destructuring extrae propiedades de `mision ?? {}`; `??` conserva cero y cadenas vacías, a diferencia de `||`. Optional chaining permite consultar el estado de misiones antes de cargarlo. Se decidió separar escenarios de práctica de la API docente y cargar su módulo bajo demanda mediante `import()`, con estados de carga y error. Commits: `5322c8098ff71952e49d49f119fe247088bbca5d` (etiqueta), `1780df338636340a2a14dd3c4c41a0fae77717d2` (módulo), `129668868c5eeee6d6874577ea92d1b303949e5d` (pruebas), `4419933eb9255f33a64742e69771df60d062ccbd` (integración).
+
+Pendiente: Ejecutar `npm run dev`, abrir Network con caché desactivada, comprobar que `misionesDemo.ts` se solicita al pulsar Cargar misiones de práctica y verificar los escenarios de presupuesto cero y nombre vacío. Ejecutar `npm run typecheck` y `npm run build` y registrar resultados reales.
 
 ## Módulo 3 · Funciones síncronas y asíncronas
 

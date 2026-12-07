@@ -15,7 +15,7 @@ import { validarReglasEquipo } from "../lib/reglasEquipo";
 
 type Datos = z.infer<typeof equipoSchema>;
 
-export function FormularioEquipo({ heroes, mision }: { heroes: Heroe[]; mision?: Mision }) {
+export function FormularioEquipo({ heroes, mision, onGuardado }: { heroes: Heroe[]; mision?: Mision; onGuardado?: () => void }) {
   const { ids, despachar } = useEquipo();
   const { sesion, limpiarSesion } = useSesion();
   const [resultado, setResultado] = useState<Equipo | null>(null);
@@ -43,6 +43,7 @@ export function FormularioEquipo({ heroes, mision }: { heroes: Heroe[]; mision?:
       const respuesta = await guardarEquipo(sesion.token, validado.data);
       if (respuesta.ok) {
         setResultado(respuesta.equipo);
+        onGuardado?.();
       } else {
         if (respuesta.tipo === "http" && respuesta.status === 401) limpiarSesion(sesion.token);
         const mensaje = respuesta.tipo === "http" ? `HTTP ${respuesta.status}: ${respuesta.error}` :

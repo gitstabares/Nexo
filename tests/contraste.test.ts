@@ -37,7 +37,8 @@ describe("contraste WCAG", () => {
     expect(contraste("#777777", "#ffffff")).toBe(4.48);
     expect(cumpleAA("#777777", "#ffffff")).toBe(false);
     expect(cumpleAA("#777777", "#ffffff", true)).toBe(true);
-    expect(contraste("#777676", "#ffffff")).toBeGreaterThanOrEqual(4.5);
+    expect(contraste("#6e7978", "#ffffff")).toBe(4.5);
+    expect(cumpleAA("#6e7978", "#ffffff")).toBe(false);
   });
   it.each(["--color-texto", "--color-texto-suave", "--color-texto-tenue"])("%s sobre superficie", (token) => {
     expect(cumpleAA(color(token), color("--color-superficie"))).toBe(true);

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CatalogoCliente } from "../../components/CatalogoCliente";
 import { obtenerHeroes } from "../../lib/servicios";
 import { interpretarPagina } from "../../lib/paginaHeroes";
@@ -16,20 +15,10 @@ export default async function Catalogo({ searchParams }: Props) {
   const solicitada = Number(params.get("pagina") ?? "1");
   const pagina = Number.isSafeInteger(solicitada) && solicitada > 0 ? solicitada : 1;
   const datos = interpretarPagina(await obtenerHeroes(pagina));
-  function ruta(numero: number) {
-    const copia = new URLSearchParams(params);
-    copia.set("pagina", String(numero));
-    return "/catalogo?" + copia.toString();
-  }
   return <main className="pagina">
     <p className="kicker">Arsenal de héroes</p>
     <h1>Catálogo</h1>
     <p>Página {pagina} · {datos.count} héroes en total. Los filtros se aplican a esta página.</p>
-    <CatalogoCliente key={pagina} heroes={datos.results} inicial={leerFiltros(params.toString())} />
-    <nav aria-label="Paginación">
-      {datos.previous && pagina > 1 && <Link href={ruta(pagina - 1)}>Anterior</Link>}
-      {" "}
-      {datos.next && <Link href={ruta(pagina + 1)}>Siguiente</Link>}
-    </nav>
+    <CatalogoCliente key={pagina} heroes={datos.results} inicial={leerFiltros(params.toString())} pagina={pagina} anterior={!!datos.previous} siguiente={!!datos.next} />
   </main>;
 }

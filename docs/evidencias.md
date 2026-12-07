@@ -248,10 +248,15 @@ Pendiente: Instalar dependencias y generar lockfile de apps/web, ejecutar Vitest
 
 ## Módulo 5 · APIs type-safe
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Validar todos los campos de Equipo en runtime y distinguir formato inválido, HTTP y red antes de renderizar.
+
+Archivo y símbolo: `apps/web/lib/respuestaEquipo.ts` (Equipo, esEquipo, interpretarEquipo), `apps/web/lib/clienteEquipo.ts` (guardarEquipo, ResultadoGuardado), `apps/web/components/FormularioEquipo.tsx` y `tests/dominio/respuestaEquipo.vitest.test.ts`.
+
+Prueba o captura: Casos Vitest preparados para campos ausentes, tipos alterados, números no finitos, identidad del objeto y rechazo HTTP 400 simulado. No se ejecutaron Vitest, typecheck completo ni editor docente.
+
+Qué aprendí: El JSON externo es unknown hasta superar un type guard; una unión discriminada permite renderizar únicamente recursos válidos y distinguir errores sin aserciones inseguras. Se conserva el servicio HTTP anterior. Commits: `0cc0d23b2ce036e7a442af5945e79ccb97a49c91`, `cfb5fa3b7cd10080ea6a97a6d880cd658af14879`, `0b39090176c4f4e3334dcafce07f8e6c9639815a`, `395ffcd03c7decfe7068b3da50fa10b84c5d04a6`. Referencia: https://www.typescriptlang.org/docs/handbook/2/narrowing.html.
+
+Pendiente: Ejecutar Vitest, editor docente, typecheck/build y comprobar un rechazo de la API real con cuenta propia.
 
 ## Módulo 5 · GraphQL
 

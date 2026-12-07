@@ -8,7 +8,8 @@ import type { z } from "zod";
 import type { Heroe, Mision } from "../../../packages/dominio/tipos";
 import { useEquipo } from "../context/equipo";
 import { useSesion } from "../context/sesion";
-import { crearEquipo } from "../lib/servicios";
+import { guardarEquipo } from "../lib/clienteEquipo";
+import type { Equipo } from "../lib/respuestaEquipo";
 import { equipoSchema } from "../lib/formulario";
 import { validarReglasEquipo } from "../lib/reglasEquipo";
 
@@ -17,7 +18,7 @@ type Datos = z.infer<typeof equipoSchema>;
 export function FormularioEquipo({ heroes, mision }: { heroes: Heroe[]; mision?: Mision }) {
   const { ids, despachar } = useEquipo();
   const { sesion, limpiarSesion } = useSesion();
-  const [resultado, setResultado] = useState("");
+  const [resultado, setResultado] = useState<Equipo | null>(null);
   const bloqueo = useRef(false);
   const { register, control, handleSubmit, setError, clearErrors, setValue, formState: { errors, isSubmitting } } = useForm<Datos>({
     resolver: zodResolver(equipoSchema),
@@ -28,7 +29,7 @@ export function FormularioEquipo({ heroes, mision }: { heroes: Heroe[]; mision?:
 
   async function guardar(datos: Datos) {
     if (!sesion || bloqueo.current) return;
-    setResultado("");
+    setResultado(null);
     clearErrors("root");
     const validado = equipoSchema.safeParse(datos);
     if (!validado.success) return;
@@ -39,8 +40,16 @@ export function FormularioEquipo({ heroes, mision }: { heroes: Heroe[]; mision?:
     }
     bloqueo.current = true;
     try {
-      await crearEquipo(sesion.token, validado.data);
-      setResultado("Equipo guardado: " + validado.data.nombre);
+      const respuesta = await guardarEquipo(sesion.token, validado.data);
+      if (respuesta.ok) {
+        setResultado(respuesta.equipo);
+      } else {
+        if (respuesta.tipo === "http" && respuesta.status === 401) limpiarSesion(sesion.token);
+        const mensaje = respuesta.tipo === "http" ? `HTTP ${respuesta.status}: ${respuesta.error}` :
+          respuesta.tipo === "formato" ? "Respuesta inválida. La escritura podría haberse completado; consulta tus equipos." :
+          "Error de conexión: " + respuesta.error + ". Comprueba si se guardó antes de reintentar.";
+        setError("root.servidor", { message: mensaje });
+      }
     } catch (e) {
       if (e instanceof Error && "status" in e && e.status === 401) limpiarSesion(sesion.token);
       setError("root.servidor", { message: (e instanceof Error ? e.message : String(e)) + ". Comprueba si se guardó antes de reintentar." });
@@ -81,6 +90,6 @@ export function FormularioEquipo({ heroes, mision }: { heroes: Heroe[]; mision?:
     </fieldset>
     {errors.root?.reglas && <p role="alert">{errors.root.reglas.message}</p>}
     {errors.root?.servidor && <p role="alert">{errors.root.servidor.message}</p>}
-    {resultado && <p role="status">{resultado}</p>}
+    {resultado && <div role="status"><p>Equipo guardado: {resultado.nombre} (#{resultado.id})</p><p>Coste: {resultado.coste} · Potencia: {resultado.potencia} · Roles: {resultado.roles.join(", ")}</p></div>}
   </form>;
 }

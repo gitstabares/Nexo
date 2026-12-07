@@ -2,27 +2,23 @@
 
 import { useEquipo } from "../context/equipo";
 import { Pendiente } from "./Pendiente";
+import type { Heroe, Mision } from "../../../packages/dominio/tipos";
 import { FormularioEquipo } from "./FormularioEquipo";
 
 type Props = {
   misionId: number;
+  heroes: Heroe[];
+  mision?: Mision;
 };
 
 // Panel lateral de la formación: el equipo actual, sus cifras y el botón para guardar.
-export function PanelEquipo({ misionId }: Props) {
+export function PanelEquipo({ misionId, heroes, mision }: Props) {
   const { ids } = useEquipo();
   return (
     <aside className="panel-equipo" aria-label="Tu equipo">
       <p className="kicker">Misión {misionId} · {ids.length} de 4 héroes</p>
-      <Pendiente pasos={[10, 6]} titulo="Puestos del escuadrón">
-        Muestra los cuatro puestos con los héroes de ids y un botón para retirar cada uno.
-        El reducer del paso 10 impide repetidos y un quinto integrante.
-      </Pendiente>
-      <Pendiente pasos={[5, 20]} titulo="Presupuesto, potencia y requisitos">
-        Calcula coste, potencia y roles con resumirEquipo (paso 5) y compáralos con la misión.
-        El nombre del equipo y los integrantes se validan con el formulario del paso 20.
-      </Pendiente>
-      <FormularioEquipo />
+      {mision && <p>Presupuesto: {mision.presupuesto} · Roles: {mision.rolesRequeridos.join(", ")}</p>}
+      <FormularioEquipo heroes={heroes} mision={mision} />
       <Pendiente pasos={[18, 21, 22]} titulo="Asignar y validar respuesta">
         Valida la respuesta con interpretarEquipo
         (paso 21) y asigna el equipo a la misión con asignarEquipo por GraphQL (paso 22) o con

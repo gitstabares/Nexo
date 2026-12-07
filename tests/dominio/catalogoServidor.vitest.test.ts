@@ -10,9 +10,11 @@ describe("cargarCatalogoServidor", () => {
     expect(await cargarCatalogoServidor(api)).toEqual(datos);
     expect(fetchMock).toHaveBeenCalledWith("https://docente.test/api/nexo/v2/catalogo", { cache: "no-store" });
   });
-  it("propaga status HTTP", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 503 })));
-    await expect(cargarCatalogoServidor("https://docente.test")).rejects.toThrow("503");
+  it.each([400, 404, 503])("propaga status HTTP numérico %i", async status => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status })));
+    const peticion = cargarCatalogoServidor("https://docente.test");
+    await expect(peticion).rejects.toBeInstanceOf(Error);
+    await expect(peticion).rejects.toMatchObject({ status, message: `Error HTTP ${status}` });
   });
   it("propaga el error de red original", async () => {
     const error = new TypeError("sin red");

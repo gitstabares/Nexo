@@ -30,6 +30,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Instalar dependencias compartidas
+        working-directory: .
+        run: npm ci
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck

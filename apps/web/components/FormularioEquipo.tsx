@@ -57,7 +57,7 @@ export function FormularioEquipo({ heroes, mision, onGuardado }: { heroes: Heroe
     } finally { bloqueo.current = false; }
   }
 
-  return <form onSubmit={handleSubmit(guardar)} noValidate>
+  return <form onSubmit={evento => { void handleSubmit(guardar)(evento); }} noValidate>
     <fieldset disabled={isSubmitting}>
       <legend>Guardar equipo</legend>
       <label>Nombre del equipo <input {...register("nombre")} aria-invalid={!!errors.nombre} aria-describedby={errors.nombre ? "error-nombre-equipo" : undefined} /></label>

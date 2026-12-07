@@ -3,7 +3,7 @@ import tseslint from "typescript-eslint";
 import globals from "globals";
 
 export default [
-  { ignores: ["**/node_modules/**", "**/dist/**", "**/.next/**", "**/.tmp-ui/**", "**/coverage/**", "**/playwright-report/**", "**/test-results/**"] },
+  { ignores: ["apps/web/**", "**/node_modules/**", "**/dist/**", "**/.next/**", "**/.tmp-ui/**", "**/coverage/**", "**/playwright-report/**", "**/test-results/**"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

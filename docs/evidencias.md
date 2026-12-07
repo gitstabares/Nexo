@@ -315,10 +315,13 @@ Pendiente: ejecutar pruebas y confirmar revisión humana.
 
 ## Módulo 6 · CI/CD y DevOps
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: `.github/workflows/ci.yml`, jobs verificar, web, signals y habilitar-despliegue. Los cinco comandos del checkpoint se ejecutan en orden, con Node 22 y sin ignorar errores.
+
+Prueba o captura: GitHub registró la ejecución https://github.com/gitstabares/Nexo/actions/runs/47747580278 para el commit `c13cabae01a1a8b906d5414b7c2f1c8031440d13`; estado inicialmente queued. No se confirma resultado verde o rojo ni aprobación del editor.
+
+Qué aprendí: npm ci requiere lockfile, los jobs independientes pueden correr en paralelo y needs condiciona el despliegue al éxito de todos. El job de despliegue es provisional y no publica nada. Referencia: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax.
+
+Pendiente: generar y versionar lockfiles de apps/web y labs/signals; corregir fallos reales, guardar enlaces a ejecución roja y verde, configurar checks obligatorios en main y conectar proveedor de despliegue en paso 28.
 
 ## Módulo 6 · Despliegue en producción
 

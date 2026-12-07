@@ -8,7 +8,7 @@ export function EstadoCatalogo(props: Props) {
   if (props.estado === "error") {
     return <div className="aviso">
       <p role="alert">{props.error ?? "No se pudo cargar el catálogo."}</p>
-      <button type="button" onClick={props.onReintentar}>Reintentar</button>
+      <button className="boton-primario" type="button" onClick={props.onReintentar}>Reintentar</button>
     </div>;
   }
   if (props.heroes.length === 0) {

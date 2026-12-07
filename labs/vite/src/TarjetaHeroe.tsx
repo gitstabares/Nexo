@@ -11,7 +11,7 @@ export function TarjetaHeroe({ heroe, onReclutar }: { heroe: Heroe; onReclutar: 
           <div key={nombre}><dt>{nombre}</dt><dd>{valor}</dd></div>
         ))}
       </dl>
-      <button type="button" onClick={() => onReclutar(heroe)}>Reclutar</button>
+      <button className="boton-primario" type="button" onClick={() => onReclutar(heroe)}>Reclutar</button>
     </div>
   </article>;
 }

@@ -3,7 +3,6 @@ import type { Heroe } from "../../../packages/dominio/tipos";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { cargarJSON } from "../../../packages/dominio/cargar";
-import { puntuarEquipo } from "../../../packages/dominio/puntuacion";
 import { validarCatalogo } from "../../../packages/dominio/catalogo";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
@@ -61,7 +60,7 @@ export function App() {
   }, [intento]);
   const heroesFiltrados = carga.estado === "listo" ? filtrarHeroes(carga.datos, busqueda) : [];
   const resumen = resumirEquipo(equipo);
-  const potencia = puntuarEquipo(equipo);
+  const potencia = resumen.potencia;
   const rolesDisponibles = carga.estado === "listo" ? [...new Set(carga.datos.map(heroe => heroe.rol))] : [];
   const cumpleRoles = rolesRequeridos.every(rol => equipo.some(heroe => heroe.rol === rol));
 

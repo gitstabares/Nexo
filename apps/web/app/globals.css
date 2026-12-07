@@ -1,0 +1,4 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; }
+a { color: #345b19; }
+a:focus-visible, button:focus-visible { outline: 3px solid #345b19; outline-offset: 3px; }

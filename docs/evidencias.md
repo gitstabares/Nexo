@@ -380,3 +380,15 @@ Las rutas 1–28 se comprobaron en el árbol Git de la base; la 29 en el commit 
 | 27 | `.github/workflows/ci.yml` | verificar, web, signals, habilitar-despliegue | 4 jobs aprobados en main; publicación no automática ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
 | 28 | `scripts/comprobarPublicacion.ts` | comprobarPublicacion | 8 casos Node HTTP simulado aprobados; publicación Next.js y humo real pendientes ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
 | 29 | `packages/dominio/revisarEntrega.ts` | revisarEntrega | 7 casos Node locales aprobados y tsc estricto; commit d1ff8b72c9add37bdf9105a43d8531bdb2ef8a4f |
+
+## Módulo 6 · Tokens primitivos: la paleta de NEXO
+
+Requisito: declarar los 18 colores y las dos familias tipográficas de referencia como propiedades personalizadas en una sola regla :root.
+
+Archivo y símbolo: `packages/estilos/primitivos.css`, `:root`, variables `--nexo-*`. No se importan ni consumen directamente en componentes: el siguiente paso define los tokens semánticos.
+
+Prueba o captura: verificación estática del contenido recuperado de GitHub mediante JavaScript: una sola regla :root, 18 colores con sus valores exactos, dos familias con los respaldos indicados, 20 nombres únicos y ningún duplicado. Commit `feff01bc33569e1d61fce0e31b74d000f604863b`.
+
+Qué aprendí: separar los valores primitivos de los roles semánticos permite mantener una paleta común y cambiar su uso sin modificar componentes. Referencia: https://developer.mozilla.org/es/docs/Web/CSS/Using_CSS_custom_properties .
+
+Pendiente: pulsar Comprobar mi código en el editor docente e inspeccionar el botón de la referencia NEXO en DevTools para verificar el color computado #c9ee85 (rgb(201, 238, 133)). No se ha comprobado el navegador ni la carga de archivos tipográficos.

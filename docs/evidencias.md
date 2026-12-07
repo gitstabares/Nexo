@@ -335,7 +335,48 @@ Pendiente: editor docente, resolver CI, conectar Vercel, publicar y registrar UR
 
 ## Módulo 6 · Profesionalización frontend
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: comprobar estructura de las 29 evidencias, reproducibilidad y preparación de entrega.
+
+Archivo y símbolo: `packages/dominio/revisarEntrega.ts` (Evidencia, revisarEntrega), `tests/dominio/revisarEntrega.test.mjs`, `scripts/revisarEntrega.mjs` y `docs/entrega.md`.
+
+Prueba o captura: 7 pruebas Node sobre copias exactas y typecheck estricto aprobados; commit d1ff8b72c9add37bdf9105a43d8531bdb2ef8a4f. CI base #21 sobre main 1b7365d5fd0f5943f0ef92ab8160b2686512af48 confirma instalación, lint, typecheck, builds, 58 pruebas Node raíz, 11 archivos Vitest y 3 pruebas Signals. No equivale a E2E ni aprobación docente.
+
+Qué aprendí: Map agrupa sin sobrescribir duplicados, filter ordena por el universo 1–29 y every valida campos recortados. La estructura no certifica pruebas, licencias ni publicación. Referencias: https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Map ; https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/filter ; https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/every .
+
+Pendiente: ejecutar editor docente, revisión independiente del README, feedback real y defensa ensayada; publicación Next.js, recorrido autenticado, mediciones y licencia explícita de recursos. Las pruebas de los pasos 19 y 25 se acreditan ahora mediante CI #21; no se toman como verificadas las antiguas ejecuciones locales o cifras no corroboradas.
+
+### Índice estructurado de entrega
+
+Las rutas 1–28 se comprobaron en el árbol Git de la base; la 29 en el commit del módulo. La evidencia de cada fila distingue pruebas aprobadas de verificaciones pendientes. Referencia base: `1b7365d5fd0f5943f0ef92ab8160b2686512af48`; [CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025). No afirmar que el commit final tiene CI verde hasta consultarlo.
+
+| Paso | Ruta | Símbolo | Prueba |
+| --- | --- | --- | --- |
+| 1 | `package.json` | scripts / package-lock.json | npm ci raíz aprobado en CI ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 2 | `labs/vite/src/TarjetaHeroe.tsx` | TarjetaHeroe | Build Vite aprobado; HMR y selección visual pendientes ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 3 | `packages/dominio/catalogo.ts` | validarCatalogo | Typecheck y build raíz aprobados; fixture visual pendiente ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 4 | `packages/dominio/filtrar.ts` | filtrarHeroes | 5 casos Node aprobados ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 5 | `packages/dominio/resumir.ts` | resumirEquipo | 4 casos Node aprobados ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 6 | `packages/dominio/reclutar.ts` | reclutar, sumarCreditos | 6 casos Node aprobados ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 7 | `packages/dominio/etiqueta.ts` | etiquetaMision | 5 casos Node aprobados ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 8 | `packages/dominio/cargar.ts` | cargarJSON | 5 casos Node aprobados, incluida cancelación HTTP local ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 9 | `labs/vite/src/useCatalogo.ts` | useCatalogo | Build raíz y 6 casos de equipoReducer aprobados; desmontaje visual pendiente ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 10 | `packages/dominio/equipoReducer.ts` | equipoReducer | 6 casos Node aprobados; localStorage en navegador pendiente ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 11 | `packages/dominio/filtros.ts` | serializarFiltros, leerFiltros, validarFormularioFiltros | 6 casos Node aprobados ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 12 | `labs/vite/src/EstadoCatalogo.tsx` | EstadoCatalogo | 3 casos Vitest UI aprobados; teclado real pendiente ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 13 | `package.json` | scripts | 3 casos tooling Vitest y lint/typecheck/build aprobados ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 14 | `tests/equipo.contrato.ts` | probarReducer | 7 casos Vitest aprobados; E2E pendiente ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 15 | `apps/web/components/EnlaceHeroe.tsx` | rutaHeroe, EnlaceHeroe | 9 casos Vitest aprobados ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 16 | `apps/web/lib/catalogoServidor.ts` | cargarCatalogoServidor | 6 casos Vitest aprobados; SSR en red real pendiente ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 17 | `apps/web/lib/servicios.ts` | obtenerHeroes, obtenerHeroe, crearEquipo | 12 casos Vitest aprobados con red simulada ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 18 | `apps/web/lib/operaciones.ts` | solicitar y operaciones CRUD | 19 casos Vitest aprobados con red simulada ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 19 | `apps/web/lib/autenticacion.ts` | registrar, login, me, logout | 10 casos Vitest aprobados; revocación real pendiente ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 20 | `apps/web/lib/formulario.ts` | equipoSchema, leerFormulario | 15 casos Vitest aprobados; envío real pendiente ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 21 | `apps/web/lib/respuestaEquipo.ts` | esEquipo, interpretarEquipo | 28 casos Vitest aprobados ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 22 | `apps/web/lib/consultas.ts` | consultarMision, asignarEquipo | 7 casos Vitest aprobados con red simulada ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 23 | `labs/signals/src/presupuesto.ts` | crearPresupuesto | 3 casos Node aprobados y build; Profiler real pendiente ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 24 | `labs/vite/src/potenciaWasm.ts` | cargarMotor | 3 casos Node aprobados; mediciones navegador pendientes ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 25 | `apps/web/lib/cacheCatalogo.ts` | crearCacheCatalogo | 5 casos Node aprobados; Lighthouse y mediciones previas no confirmadas ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 26 | `packages/dominio/normalizarIds.ts` | normalizarIds | 5 casos Node aprobados; revisión humana adicional pendiente ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 27 | `.github/workflows/ci.yml` | verificar, web, signals, habilitar-despliegue | 4 jobs aprobados en main; publicación no automática ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 28 | `scripts/comprobarPublicacion.ts` | comprobarPublicacion | 8 casos Node HTTP simulado aprobados; publicación Next.js y humo real pendientes ([CI #21](https://github.com/gitstabares/Nexo/actions/runs/47750845025)) |
+| 29 | `packages/dominio/revisarEntrega.ts` | revisarEntrega | 7 casos Node locales aprobados y tsc estricto; commit d1ff8b72c9add37bdf9105a43d8531bdb2ef8a4f |

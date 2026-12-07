@@ -6,6 +6,7 @@ import type { Heroe } from "../../../packages/dominio/tipos";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { leerFiltros, serializarFiltros } from "../../../packages/dominio/filtros";
 import { EnlaceHeroe } from "./EnlaceHeroe";
+import { RetratoHeroe } from "./RetratoHeroe";
 
 export function CatalogoCliente({ heroes, inicial, pagina, anterior, siguiente }: {
   heroes: Heroe[];
@@ -44,7 +45,7 @@ export function CatalogoCliente({ heroes, inicial, pagina, anterior, siguiente }
       </select></label>
       <button type="button" onClick={() => cambiar("", "")}>Limpiar filtros</button>
       <p role="status">{visibles.length} de {heroes.length} héroes</p>
-      {visibles.length === 0 ? <p>Sin héroes</p> : <div className="catalogo-servicios">{visibles.map(heroe => <article key={heroe.id}><h2><EnlaceHeroe heroe={heroe} /></h2><p>{heroe.rol} · {heroe.coste} créditos</p></article>)}</div>}
+      {visibles.length === 0 ? <p>Sin héroes</p> : <div className="catalogo-servicios">{visibles.map(heroe => <article key={heroe.id}><RetratoHeroe heroe={heroe} /><h2><EnlaceHeroe heroe={heroe} /></h2><p>{heroe.rol} · {heroe.coste} créditos</p></article>)}</div>}
       <nav aria-label="Paginación">
         {anterior && pagina > 1 && <Link href={ruta(pagina - 1)}>Anterior</Link>}{" "}
         {siguiente && <Link href={ruta(pagina + 1)}>Siguiente</Link>}

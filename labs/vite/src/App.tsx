@@ -5,6 +5,7 @@ import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { validarCatalogo } from "../../../packages/dominio/catalogo";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
+import { etiquetaMision } from "../../../packages/dominio/etiqueta";
 import { reclutar, sumarCreditos } from "../../../packages/dominio/reclutar";
 import { catalogoInvalido, catalogoValido } from "./fixtures/catalogo";
 
@@ -15,6 +16,8 @@ export function App() {
   const [rolesRequeridos, setRolesRequeridos] = useState<string[]>([]);
   const [avisoReclutamiento, setAvisoReclutamiento] = useState("");
   const [busqueda, setBusqueda] = useState("");
+  const [misiones, setMisiones] = useState<EstadoCarga<{ id: number; nombre: string; presupuesto: number }[]> | null>(null);
+  const [misionId, setMisionId] = useState<number | null>(null);
   const [intento, setIntento] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
@@ -41,6 +44,20 @@ export function App() {
   const rolesDisponibles = carga.estado === "listo" ? [...new Set(carga.datos.map(heroe => heroe.rol))] : [];
   const cumpleRoles = rolesRequeridos.every(rol => equipo.some(heroe => heroe.rol === rol));
 
+  const mision = misiones?.estado === "listo" ? misiones.datos.find(item => item.id === misionId) : undefined;
+  const etiqueta = etiquetaMision(mision);
+  const costeEquipo = sumarCreditos(...equipo.map(heroe => heroe.coste));
+
+  async function cargarMisiones() {
+    setMisiones({ estado: "cargando" });
+    try {
+      const { misionesDemo } = await import("./misionesDemo");
+      setMisiones({ estado: "listo", datos: misionesDemo });
+    } catch (error: unknown) {
+      setMisiones({ estado: "error", mensaje: error instanceof Error ? error.message : String(error) });
+    }
+  }
+
   function manejarReclutamiento(heroe: Heroe) {
     if (equipo.some(miembro => miembro.id === heroe.id)) {
       setAvisoReclutamiento("Este héroe ya pertenece al equipo.");
@@ -66,7 +83,7 @@ export function App() {
       <section aria-labelledby="titulo-equipo">
         <h2 id="titulo-equipo">Mi equipo</h2>
         <p>Integrantes: {equipo.length} de 4</p>
-        <p>Coste total: {sumarCreditos(...equipo.map(heroe => heroe.coste))} créditos · Potencia: {resumen.potencia}</p>
+        <p>Coste total: {costeEquipo} créditos · Potencia: {resumen.potencia}</p>
         {avisoReclutamiento && <p role="alert">{avisoReclutamiento}</p>}
         <p>Roles: {resumen.roles.join(", ") || "Ninguno"}</p>
         {equipo.length === 0 ? <p>Recluta héroes para formar tu equipo.</p> : <ul>{equipo.map(heroe => <li key={heroe.id}>{heroe.nombre} <button type="button" onClick={() => { setEquipo(actual => actual.filter(miembro => miembro.id !== heroe.id)); setAvisoReclutamiento(""); }}>Retirar a {heroe.nombre}</button></li>)}</ul>}
@@ -78,6 +95,18 @@ export function App() {
           }} /> {rol} </label>)}
           <p role="status">{rolesRequeridos.length === 0 ? "Selecciona los roles requeridos." : cumpleRoles ? "El equipo cumple los roles requeridos." : "Faltan roles requeridos."}</p>
         </fieldset>
+      </section>
+      <section aria-labelledby="titulo-mision">
+        <h2 id="titulo-mision">Misión de práctica</h2>
+        <p>Nombre: <span>{etiqueta.nombre}</span>{etiqueta.nombre === "" && <small> (nombre vacío)</small>}</p>
+        <p>Presupuesto: {etiqueta.presupuesto} créditos · Saldo: {etiqueta.presupuesto - costeEquipo}</p>
+        {(!misiones || misiones.estado === "error") && <button type="button" onClick={cargarMisiones}>Cargar misiones de práctica</button>}
+        {misiones?.estado === "cargando" && <p role="status">Cargando misiones…</p>}
+        {misiones?.estado === "error" && <p role="alert">{misiones.mensaje}</p>}
+        {misiones?.estado === "listo" && <label>Elegir misión <select value={misionId ?? ""} onChange={evento => setMisionId(evento.currentTarget.value === "" ? null : Number(evento.currentTarget.value))}>
+          <option value="">Sin misión</option>
+          {misiones.datos.map(item => <option key={item.id} value={item.id}>{item.nombre === "" ? "(nombre vacío)" : item.nombre}</option>)}
+        </select></label>}
       </section>
       <div className="catalogo">{heroesFiltrados.map(heroe => <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={manejarReclutamiento} />)}</div>
     </>}

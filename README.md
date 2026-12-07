@@ -60,3 +60,26 @@ Registra dos cuentas propias. Escribe a la docente desde tu correo institucional
 Catálogo y arte original: https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1/catalogo
 Uso educativo en el reto NEXO.
 Guía: https://frontend-ucaldas-yanethm.fly.dev/modulo-6/reto-nexo#taller
+
+## Entrega reproducible (paso 29)
+
+Desde una copia limpia, con Node 22.12+ y preferiblemente Node 22.23 o 24:
+
+```sh
+npm ci
+npm ci --prefix apps/web
+npm ci --prefix labs/signals
+npm run lint
+npm run typecheck
+npm test
+npm run test:node
+npm run build
+npm --prefix apps/web run lint
+npm --prefix apps/web run typecheck
+npm --prefix apps/web run build
+npm --prefix labs/signals test
+npm --prefix labs/signals run build
+node --experimental-strip-types scripts/revisarEntrega.mjs
+```
+
+Para desarrollo, ejecutar en terminales separadas `npm run dev`, `npm --prefix apps/web run dev` y `npm --prefix labs/signals run dev` según laboratorio. Usar las URLs que indiquen los servidores. Configurar API pública según .env.example y apps/web/.env.local; nunca añadir claves ni tokens al repositorio. Next necesita instalar también la raíz por los módulos compartidos. Ver [preparación de entrega](docs/entrega.md) e [índice de evidencias](docs/evidencias.md). CI aprobado de referencia: https://github.com/gitstabares/Nexo/actions/runs/47750845025. La comprobación estructural no certifica despliegue ni pruebas de navegador.

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { PlanificadorCliente } from "../../../components/PlanificadorCliente";
-import { PanelEquipo } from "../../../components/PanelEquipo";
 import { Pendiente } from "../../../components/Pendiente";
 
 type Props = {
@@ -22,14 +21,13 @@ export default async function Formacion({ params }: Props) {
         lugar, presupuesto, objetivo y roles en un diálogo accesible: foco atrapado, Escape para
         cerrar y foco de vuelta al botón que lo abrió.
       </Pendiente>
-      <div className="dos-columnas">
+      <div>
         <section aria-label="Héroes disponibles">
-          <PlanificadorCliente />
+          <PlanificadorCliente misionId={misionId} />
           <Pendiente pasos={[17, 25]} titulo="Tarjetas y caché">
             Integra las tarjetas definitivas, el servicio REST y la estrategia de caché.
           </Pendiente>
         </section>
-        <PanelEquipo misionId={misionId} />
       </div>
     </main>
   );

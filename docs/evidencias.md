@@ -284,10 +284,15 @@ Pendiente: Instalar dependencias y versionar lockfile de labs/signals, ejecutar 
 
 ## Módulo 6 · WebAssembly
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Exportar media f64 sin redondeo, cargar WASM mediante instantiateStreaming, fallback JS, paridad y medición incluyendo carga y transferencia.
+
+Archivo y símbolo: `wasm/potencia.wat`, `labs/vite/public/potencia.wasm`, `packages/dominio/puntuacion.ts` (mediaJS, puntuarEquipo), `labs/vite/src/potenciaWasm.ts` (cargarMotor), `labs/vite/src/App.tsx` (motor, medición y simulación de fallo), `tests/dominio/potenciaWasm.test.mjs` y `wasm/README.md`.
+
+Prueba o captura: Node v22.16.0, `node --experimental-strip-types --test tests/dominio/potenciaWasm.test.mjs` sobre copia local funcionalmente equivalente con binario idéntico: 3 aprobadas, 0 fallidas. Media de 60,61,61 = 60.666666666666664; paridad de 100 equipos y redondeo final, carga streaming con Response simulada y fallback HTTP 404, MIME incorrecto, binario inválido y red. TypeScript estricto del motor y puntuación sin errores. No se ejecutó wat2wasm porque no está instalado: se ensambló manualmente un binario equivalente de 57 bytes y se ejecutó realmente en Node. No se verificó editor docente, navegador, compilación completa ni mediciones de transferencia real.
+
+Qué aprendí: La media se conserva como f64 hasta sumar y redondear al final. Ambas implementaciones usan la misma fórmula; la interfaz empieza con JS y cambia a WASM si carga correctamente. Se mide cálculo incluyendo cruces JS/WASM y carga desde fetch hasta instanciación, sin asumir ventaja de rendimiento. Referencias: https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Understanding_the_text_format y https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static. Commits: `4f66173ddc23f45d98f8b535f34ec219e078e803` (módulo y motor), `eb0136553336c2729ef39891e9bb34f872003200` (interfaz), `6a63794116257c71facab2f06428751b3895d04d` (pruebas).
+
+Pendiente: Regenerar con `wat2wasm wasm/potencia.wat -o labs/vite/public/potencia.wasm`, comprobar editor docente, ejecutar pruebas en repositorio, typecheck/build y registrar mediciones reales repetidas en navegador incluyendo transferencia; verificar fallo y recuperación desde interfaz.
 
 ## Módulo 6 · Performance web
 

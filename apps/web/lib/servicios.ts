@@ -6,7 +6,18 @@ const base = () => (typeof process !== "undefined" ? process.env.NEXT_PUBLIC_NEX
 async function solicitar(ruta: string, opciones: RequestInit) {
   const respuesta = await fetch(base() + ruta, opciones);
   if (!respuesta.ok) {
-    throw Object.assign(new Error(`Error HTTP ${respuesta.status}`), { status: respuesta.status });
+    let mensaje = `Error HTTP ${respuesta.status}`;
+    try {
+      const datos = await respuesta.json();
+      if (typeof datos?.error?.mensaje === "string") {
+        mensaje = datos.error.mensaje;
+      } else if (typeof datos?.mensaje === "string") {
+        mensaje = datos.mensaje;
+      }
+    } catch {
+      // Si el cuerpo no contiene JSON válido, conserva el mensaje HTTP.
+    }
+    throw Object.assign(new Error(mensaje), { status: respuesta.status, mensaje });
   }
   return respuesta.json();
 }

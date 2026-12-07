@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
+import { serializarFiltros, leerFiltros, validarFormularioFiltros } from "../../../packages/dominio/filtros";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 import type { EstadoCarga } from "../../../packages/dominio/estado";
@@ -27,22 +29,42 @@ function Catalogo() {
   const { ids, dispatch, avisoGuardado } = useEquipo();
   const [rolesRequeridos, setRolesRequeridos] = useState<string[]>([]);
   const [avisoReclutamiento, setAvisoReclutamiento] = useState("");
-  const [busqueda, setBusqueda] = useState(() => new URLSearchParams(window.location.search).get("q") ?? "");
+  const [filtros, setFiltros] = useState(() => leerFiltros(window.location.search));
+  const [borrador, setBorrador] = useState(filtros);
+  const [errorFiltros, setErrorFiltros] = useState("");
   useEffect(() => {
-    const sincronizar = () => setBusqueda(new URLSearchParams(window.location.search).get("q") ?? "");
+    const sincronizar = () => {
+      const actuales = leerFiltros(window.location.search);
+      setFiltros(actuales);
+      setBorrador(actuales);
+      setErrorFiltros("");
+    };
     window.addEventListener("popstate", sincronizar);
     return () => window.removeEventListener("popstate", sincronizar);
   }, []);
-  function cambiarBusqueda(texto: string) {
+  function aplicarFiltros(nuevos: { nombre: string; rol: string }) {
     const url = new URL(window.location.href);
-    if (texto) url.searchParams.set("q", texto);
-    else url.searchParams.delete("q");
-    window.history.replaceState(window.history.state, "", url);
-    setBusqueda(texto);
+    url.searchParams.delete("q");
+    const consulta = new URLSearchParams(serializarFiltros(nuevos.nombre, nuevos.rol));
+    consulta.forEach((valor, clave) => url.searchParams.set(clave, valor));
+    window.history.pushState(window.history.state, "", url);
+    setFiltros(nuevos);
+    setBorrador(nuevos);
+    setErrorFiltros("");
+  }
+  function enviarFiltros(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    try {
+      const nuevos = validarFormularioFiltros(new FormData(evento.currentTarget));
+      if (nuevos.rol && !rolesDisponibles.includes(nuevos.rol)) throw new Error("El rol no existe en el catálogo actual.");
+      aplicarFiltros(nuevos);
+    } catch (error: unknown) {
+      setErrorFiltros(error instanceof Error ? error.message : String(error));
+    }
   }
   const [misiones, setMisiones] = useState<EstadoCarga<{ id: number; nombre: string; presupuesto: number }[]> | null>(null);
   const [misionId, setMisionId] = useState<number | null>(null);
-  const heroesFiltrados = carga.estado === "listo" ? filtrarHeroes(carga.datos, busqueda) : [];
+  const heroesFiltrados = carga.estado === "listo" ? filtrarHeroes(carga.datos, filtros.nombre).filter(heroe => !filtros.rol || heroe.rol === filtros.rol) : [];
   const equipo = carga.estado === "listo" ? ids.flatMap(id => {
     const heroe = carga.datos.find(item => item.id === id);
     return heroe ? [heroe] : [];
@@ -84,7 +106,17 @@ function Catalogo() {
   return <>
     {carga.estado === "cargando" ? <div><p role="status">Buscando héroes y reglas…</p><button type="button" onClick={cancelar}>Cancelar carga</button></div> : carga.estado === "error" ? <div role="alert"><p>{carga.mensaje}</p><button onClick={reintentar}>Reintentar</button></div> : <>
       <h2>{carga.datos.length} héroes disponibles</h2>
-      <label>Buscar héroe por nombre <input type="search" value={busqueda} onChange={evento => cambiarBusqueda(evento.currentTarget.value)} /></label>
+      <form onSubmit={enviarFiltros}>
+        <label>Buscar héroe por nombre <input name="nombre" type="search" maxLength={120} value={borrador.nombre} onChange={evento => { const nombre = evento.currentTarget.value; setBorrador(actual => ({ ...actual, nombre })); }} /></label>
+        <label>Rol <select name="rol" value={borrador.rol} onChange={evento => { const rol = evento.currentTarget.value; setBorrador(actual => ({ ...actual, rol })); }}>
+          <option value="">Todos los roles</option>
+          {borrador.rol && !rolesDisponibles.includes(borrador.rol) && <option value={borrador.rol}>{borrador.rol} (no disponible)</option>}
+          {rolesDisponibles.map(rol => <option key={rol} value={rol}>{rol}</option>)}
+        </select></label>
+        <button type="submit">Aplicar filtros</button>
+        <button type="button" onClick={() => aplicarFiltros({ nombre: "", rol: "" })}>Limpiar filtros</button>
+        {errorFiltros && <p role="alert">{errorFiltros}</p>}
+      </form>
       <p role="status">{heroesFiltrados.length} de {carga.datos.length} héroes encontrados</p>
       {heroesFiltrados.length === 0 && <p>No se encontraron héroes.</p>}
       <p role="status">{seleccionado ? `Héroe seleccionado: ${seleccionado.nombre}` : "Ningún héroe seleccionado"}</p>

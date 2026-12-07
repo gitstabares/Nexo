@@ -124,10 +124,15 @@ Pendiente: Comprobar en el navegador reclutar, retirar, vaciar, recargar, persis
 
 ## Módulo 5 · Formatos de intercambio
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Usar JSON para recursos, URLSearchParams para filtros compartibles y FormData para un formulario; documentar validación y límites.
+
+Archivo y símbolo: `packages/dominio/filtros.ts` (`serializarFiltros`, `leerFiltros`, `validarFormularioFiltros`), `labs/vite/src/App.tsx` (`aplicarFiltros`, `enviarFiltros`, formulario y filtrado conjunto), `packages/dominio/catalogo.ts` (Zod), `labs/vite/src/useCatalogo.ts` (carga JSON) y `tests/dominio/filtros.test.mjs`. La URL usa nombre y rol, admite q antiguo y conserva otros parámetros. El formulario permite aplicar y limpiar filtros.
+
+Prueba o captura: En una copia local del módulo y pruebas, `node --experimental-strip-types --test tests/dominio/filtros.test.mjs` con Node v22.16.0 dio 6 aprobadas y 0 fallidas: caracteres especiales, claves, vacíos, compatibilidad y longitud URL, FormData válido e inválido. `tsc --noEmit --strict --target ES2020 --lib ES2020,DOM packages/dominio/filtros.ts` con TypeScript 5.8.3 terminó sin errores. No se ejecutó la interfaz ni el editor docente; git ls-remote falló por DNS de github.com.
+
+Qué aprendí: JSON representa datos estructurados, no funciones ni ciclos; parsear no valida el esquema, por eso se conserva Zod para el catálogo y comprobaciones de reglas. URLSearchParams codifica caracteres automáticamente, devuelve cadenas y tiene límites prácticos de longitud; no debe incluir secretos. Se limita cada filtro a 120 caracteres al leer URL y se comprueba el rol al enviar el formulario; un rol desconocido en una URL no produce coincidencias. FormData admite textos y archivos, no valida por sí solo; se exige exactamente un texto por campo y longitud máxima de 120, permitiendo cadenas vacías. Se eligió un formulario local sin enviar datos a la API de solo lectura, pushState al aplicar filtros y popstate para navegación. Commits: `fe2c78cb7a662cf2803a8bf3035d8ac239d89064` (funciones), `dd6b94b0b1e1c009714db465f53b1c3b8def66ac` (pruebas), `059ad4dbe772ce8ee7a33c45267861bed55ceb95` (integración).
+
+Pendiente: Verificar en navegador el formulario, filtros compartibles, recarga, atrás/adelante, limpieza y caracteres especiales; ejecutar editor docente, `npm run typecheck` y `npm run build` completos y registrar resultados reales.
 
 ## Módulo 4 · Componentes UI modernos
 

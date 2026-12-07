@@ -146,6 +146,10 @@ Qué aprendí: El renderizado condicional separa los estados y los callbacks deb
 
 Pendiente: Pegar EstadoCatalogo en editor docente y ejecutar Comprobar mi código; instalar dependencias y ejecutar `npm run test:ui`, `npm run typecheck` y `npm run build`; comprobar los cuatro estados, ratón, Tab, Enter, Espacio, Escape, foco, contraste y ausencia de desbordamiento a 360, 768 y 1440 px. Registrar resultados reales.
 
+**Paso 31 · Tokens semánticos y tema de formación.** Archivo: `packages/estilos/semanticos.css` (`:root` y `.tema-formacion`), basado en `packages/estilos/primitivos.css`. Los primitivos nombran los valores de la paleta; los semánticos nombran su función. Un componente que consume `var(--color-acento)` no necesita conocer el color concreto. La cascada y la herencia de propiedades personalizadas permiten cambiar únicamente acento, hover y foco dentro de `.tema-formacion` a los primitivos dorados, sin repetir reglas ni crear variantes del componente. Consultado MDN: https://developer.mozilla.org/es/docs/Web/CSS/Using_CSS_custom_properties .
+
+Prueba del paso 31: comprobación estática en JavaScript del CSS recuperado de GitHub: 18 declaraciones globales y 3 sobrescrituras exactas, 21 referencias existentes en primitivos.css, sin duplicados dentro de cada selector ni valores literales. Acento global #c9ee85, formación #dfc48a y hover/foco #f3db9f. Commit `98473eb3533c3d569a2f20c71545aff2fb77ad90`. Pendientes editor docente y comprobación visual tras importar ambos archivos en la aplicación; no se modificaron los componentes ni sus estilos en este ejercicio.
+
 ## Módulo 3 · Tooling y flujo de desarrollo
 
 Requisito: Configurar los seis scripts solicitados, ESLint, Prettier, Vitest, alias y variables por ambiente sin secretos; evidenciar revisión de PR.

@@ -45,8 +45,11 @@ function ReactDemo() {
     <Profiler id="Context lista" onRender={medir}><ListaContext retirar={i => setCostes(a => a.filter((_,j) => j!==i))} /></Profiler>
   </Contexto.Provider>;
 }
-export function App() {
+function Mediciones() {
   const [lectura,setLectura] = useState("");
+  return <section><h2>Medición de actualizaciones</h2><p>Ejecuta las mismas acciones en ambas columnas. Los contadores excluyen el montaje inicial.</p><button onClick={() => setLectura(JSON.stringify(Object.fromEntries(medidas),null,2))}>Leer mediciones</button><pre>{lectura || "Sin captura todavía"}</pre><p>Profiler mide commits y duración de renderizado, no tiempo total de interacción. No implica que signals siempre sea más rápido.</p></section>;
+}
+export function App() {
   return <main><h1>NEXO · Reactividad</h1><p>Presupuesto de práctica: 100. Potencia de ejemplo: doble del coste.</p>
     <div className="comparacion"><section><h2>Signals</h2>
       <button onClick={() => modelo.añadir(25)}>Reclutar (25)</button>
@@ -55,9 +58,6 @@ export function App() {
       <Profiler id="Signals potencia" onRender={medir}><PotenciaSignals /></Profiler>
       <Profiler id="Signals lista" onRender={medir}><ListaSignals /></Profiler>
     </section><section><h2>React Context</h2><ReactDemo /></section></div>
-    <h2>Medición de actualizaciones</h2><p>Ejecuta las mismas acciones en ambas columnas. Los contadores excluyen el montaje inicial. Lee la captura antes de que el propio panel vuelva a renderizar.</p>
-    <button onClick={() => setLectura(JSON.stringify(Object.fromEntries(medidas),null,2))}>Leer mediciones</button>
-    <pre>{lectura || "Sin captura todavía"}</pre>
-    <p>Profiler mide commits y duración de renderizado, no tiempo total de interacción. No implica que signals siempre sea más rápido.</p>
+    <Mediciones />
   </main>;
 }

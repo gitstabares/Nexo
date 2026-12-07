@@ -260,10 +260,15 @@ Pendiente: Ejecutar Vitest, editor docente, typecheck/build y comprobar un recha
 
 ## Módulo 5 · GraphQL
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Consultar misión, lugar y héroes mediante variables GraphQL, ejecutar mutación autenticada de asignación y reconsultar lista; manejar errors incluso con HTTP 200.
+
+Archivo y símbolo: `apps/web/lib/consultas.ts` (consultarMision, asignarEquipo, solicitarGraphQL), `apps/web/components/DetalleMision.tsx` (consulta y validación antes de renderizar), `apps/web/components/AsignarEquipo.tsx` (selección, mutación, lista, reconsulta), `apps/web/app/formacion/[id]/page.tsx`, `apps/web/components/PanelEquipo.tsx`, `apps/web/components/FormularioEquipo.tsx` (aviso de guardado) y `tests/dominio/consultas.vitest.test.ts`.
+
+Prueba o captura: `node --experimental-strip-types --test /tmp/nexo22/test.mjs` con Node v22.16.0 sobre copia exacta de consultas.ts: 7 aprobadas, 0 fallidas. Comprueba URL, POST, variables, selección de campos mediante expresiones regulares, Bearer, retorno, HTTP 200 con data y errors, misión null, HTTP 403, error de red y ausencia de data. No se ejecutó contra un motor/esquema GraphQL ni la API docente real. npm view vitest version falló con EAI_AGAIN. Vitest, editor docente, navegador y build pendientes.
+
+Qué aprendí: Una consulta GraphQL puede usar POST sin modificar datos; se seleccionan campos y se pasan variables separadas. HTTP 200 puede contener errors; se rechaza incluso con data parcial. Se reutiliza REST para listar equipos/asignaciones, validar recursos y reconsultar tras asignar. El botón se bloquea tras fallo hasta reconsultar para evitar duplicados. El esquema docente y guía no fueron accesibles; se respetó la selección exacta del enunciado, sin inventar campos de presupuesto/roles ni implementar resolvers. Se conserva el bloqueo del paso 20 si faltan requisitos de misión en el catálogo. Referencia: https://graphql.org/learn/queries/. Commits: `9d2b32a2ca5ec7877f8f40bf334c804beaa7ae05` (servicios), `e9f2d47adb7417caeb189bbed28714e033b8344e` (detalle), `745b703fe5110d00f03d3d3427256c3b458de78b` (asignar), `015aaddca4c350401e441a6412b8d646644e9141` (pruebas).
+
+Pendiente: Confirmar esquema real, ejecutar editor docente y Vitest, typecheck/build y recorrido autenticado con cuenta propia; comprobar errores reales, formato REST de asignaciones y requisitos completos de misión. El diálogo accesible del briefing queda pendiente.
 
 ## Módulo 4 · Reactividad y signals
 

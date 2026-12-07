@@ -1,24 +1,40 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { equipoReducer } from "../../packages/dominio/equipoReducer.ts";
+import { recuperarEquipo } from "../../packages/dominio/persistenciaEquipo.ts";
 
-const heroe = id => ({ id, nombre: "Héroe " + id, rol: "Soporte", coste: 20, fuerza: 60, inteligencia: 60, velocidad: 60 });
-
-test("recluta sin mutar el estado congelado", () => {
-  const equipo = Object.freeze([heroe(1)]);
-  const siguiente = equipoReducer(equipo, { tipo: "reclutar", heroe: heroe(2) });
-  assert.deepEqual(siguiente, [heroe(1), heroe(2)]);
-  assert.deepEqual(equipo, [heroe(1)]);
-  assert.notStrictEqual(siguiente, equipo);
+test("añade IDs sin mutar el estado", () => {
+  const estado = Object.freeze([1]);
+  const siguiente = equipoReducer(estado, { tipo: "añadir", id: 2 });
+  assert.deepEqual(siguiente, [1, 2]);
+  assert.deepEqual(estado, [1]);
+  assert.notStrictEqual(siguiente, estado);
+});
+test("retira IDs sin mutar", () => {
+  const estado = Object.freeze([1, 2]);
+  assert.deepEqual(equipoReducer(estado, { tipo: "retirar", id: 1 }), [2]);
+  assert.deepEqual(estado, [1, 2]);
 });
 test("rechaza duplicados y quinto integrante", () => {
-  const equipo = [1, 2, 3, 4].map(heroe);
-  assert.strictEqual(equipoReducer(equipo, { tipo: "reclutar", heroe: heroe(1) }), equipo);
-  assert.strictEqual(equipoReducer(equipo, { tipo: "reclutar", heroe: heroe(5) }), equipo);
+  const estado = Object.freeze([1, 2, 3, 4]);
+  assert.strictEqual(equipoReducer(estado, { tipo: "añadir", id: 1 }), estado);
+  assert.strictEqual(equipoReducer(estado, { tipo: "añadir", id: 5 }), estado);
+  assert.deepEqual(equipoReducer([1, 2, 3], { tipo: "añadir", id: 4 }), [1, 2, 3, 4]);
 });
-test("retira por ID sin mutar y conserva referencia si no existe", () => {
-  const equipo = Object.freeze([heroe(1), heroe(2)]);
-  assert.deepEqual(equipoReducer(equipo, { tipo: "retirar", id: 1 }), [heroe(2)]);
-  assert.equal(equipo.length, 2);
-  assert.strictEqual(equipoReducer(equipo, { tipo: "retirar", id: 9 }), equipo);
+test("vacía el equipo sin mutación", () => {
+  const estado = Object.freeze([1, 2]);
+  assert.deepEqual(equipoReducer(estado, { tipo: "vaciar" }), []);
+  assert.deepEqual(estado, [1, 2]);
+});
+test("recupera el estado después de guardar, retirar y vaciar", () => {
+  let estado = recuperarEquipo(JSON.stringify([1, 2]));
+  estado = equipoReducer(estado, { tipo: "retirar", id: 1 });
+  assert.deepEqual(recuperarEquipo(JSON.stringify(estado)), [2]);
+  assert.deepEqual(recuperarEquipo(JSON.stringify(equipoReducer(estado, { tipo: "vaciar" }))), []);
+});
+test("descarta datos inválidos, duplicados y exceso de IDs", () => {
+  assert.deepEqual(recuperarEquipo('[1,1,"2",2,null,3,4,5]'), [1,2,3,4]);
+  assert.deepEqual(recuperarEquipo("{"), []);
+  assert.deepEqual(recuperarEquipo("{}"), []);
+  assert.deepEqual(recuperarEquipo(null), []);
 });

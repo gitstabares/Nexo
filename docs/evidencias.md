@@ -212,10 +212,15 @@ Pendiente: Ejecutar Vitest y editor docente, verificar contrato real de paginaci
 
 ## Módulo 5 · REST API
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Implementar doce métodos CRUD privados de equipos y asignaciones, con token, JSON, errores y DELETE sin cuerpo; reconsultar después de escribir.
+
+Archivo y símbolo: `apps/web/lib/operaciones.ts` (doce exports y solicitar), `apps/web/components/GestorRecursos.tsx` (listas, consulta, formulario POST/PUT/PATCH, eliminación y recarga), `apps/web/app/equipos/page.tsx` y `tests/dominio/operaciones.vitest.test.ts`. Se conserva el catálogo paginado y detalle del paso 17.
+
+Prueba o captura: Se ejecutaron 19 pruebas equivalentes con node:test en una copia local funcionalmente equivalente del módulo, Node v22.16.0: 19 aprobadas, 0 fallidas. Doce casos de URL, verbo, token, cuerpo, resultado y DELETE sin llamar json; cinco códigos HTTP comprobados en los doce métodos, error de red en todos y fallback sin JSON. npm view vitest version falló con EAI_AGAIN. No se ejecutaron Vitest, editor docente, navegador ni build. No se enviaron escrituras a la API real.
+
+Qué aprendí: GET no envía cuerpo, POST/PUT/PATCH envían JSON, DELETE 204 no se parsea; los errores conservan status, message y mensaje original. El gestor reconsulta tras escribir y distingue fallo de recarga de fallo de escritura. La guía https://frontend-ucaldas-yanethm.fly.dev/guias/nexo-servicios-estudiante.md no fue accesible; se respetó el contrato del enunciado y se eligió un formulario JSON provisional para no inventar campos de asignación. La sesión real se completa en paso 19 y la validación de formularios y respuestas en pasos 20/21. Commits: `80979c182a34cf2e13940655dd9acb86150e0575` (operaciones), `b33ddc841bb7b7e9746fbd0baad4ba06db32451a` (gestor), `12d35374f2f90e5771bf883fa6efcad2434df770` (ruta), `f705848c2350be2bf2bf8903a7d344c2531388c6` (pruebas).
+
+Pendiente: Confirmar cuerpos de asignación con la guía, ejecutar editor docente, Vitest, typecheck/build y CRUD real con cuenta propia tras implementar sesión. Verificar 401/403 y 409 de servidor, recarga y persistencia; no repetir automáticamente escrituras de resultado incierto.
 
 ## Módulo 5 · Autenticación y autorización
 

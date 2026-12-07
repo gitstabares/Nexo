@@ -198,10 +198,15 @@ Pendiente: Instalar dependencias, ejecutar Vitest y editor docente, build y type
 
 ## Módulo 5 · Servicios web
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Implementar GET paginado, GET detalle y POST de equipos autenticado, conservando JSON y errores HTTP/red; conectar catálogo, detalle y formulario.
+
+Archivo y símbolo: `apps/web/lib/servicios.ts` (`obtenerHeroes`, `obtenerHeroe`, `crearEquipo`, `solicitar`), `apps/web/lib/paginaHeroes.ts` (`interpretarPagina`), `apps/web/app/catalogo/page.tsx`, `apps/web/components/CatalogoCliente.tsx`, `apps/web/app/heroes/[id]/page.tsx`, `apps/web/components/FormularioEquipo.tsx`, `apps/web/components/PanelEquipo.tsx` y `tests/dominio/servicios.vitest.test.ts`. El catálogo SSR muestra resultados paginados y filtros cliente por página; detalle usa ID y notFound ante 404; el formulario usa la sesión en memoria y muestra carga, resultado y errores.
+
+Prueba o captura: En copia local exacta de servicios.ts se ejecutaron nueve pruebas equivalentes con node:test y Node v22.16.0: 9 aprobadas, 0 fallidas (GET página completa, GET detalle, POST JSON/Bearer, HTTP 400/401/403/409/503 y error de red original en los tres servicios). No se ejecutaron Vitest, editor docente, navegador, typecheck completo ni build. No se realizaron peticiones POST reales ni se verificó la respuesta real de la API. La guía docente no fue accesible desde la consulta web; se siguió el contrato suministrado en el enunciado.
+
+Qué aprendí: fetch no rechaza por HTTP no exitoso; se comprueba ok y se conserva status numérico en Error, además de message. Los servicios retornan JSON intacto; la interfaz valida por separado. Se eligió conservar SSR y paginación por URL, filtrar la página actual, aceptar el detalle mínimo id/nombre y mostrar estadísticas si existen. El POST solo se habilita con sesión real, sin token ficticio ni almacenamiento persistente; tras fallo se advierte verificar si hubo creación antes de reintentar. Autenticación queda para paso 19. Referencia: https://developer.mozilla.org/es/docs/Web/API/Fetch_API/Using_Fetch. Commits: `804a81ffe81676e42f7dd2de2dee2ecd53974dcf` (servicios), `9d2d49c0d6e81f52a06cb3ab4ead37162ab2ca7e` (pruebas), `468da8f075d65c16bce8d2bcb134edb42f9b1041` (detalle), `45d4f430896a64dea9585dff414d77bff96e9cad` (tarjetas), `60f29c248eb7d426d790ec19479568a9d89f7889` (formulario).
+
+Pendiente: Ejecutar Vitest y editor docente, verificar contrato real de paginación, navegación, detalle, estados loading/error/reintento, typecheck/build de Next.js y formulario con cuenta propia una vez implementado el inicio de sesión; registrar resultados reales.
 
 ## Módulo 5 · REST API
 

@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { leerFiltros, serializarFiltros } from "../../../packages/dominio/filtros";
 import { EnlaceHeroe } from "./EnlaceHeroe";
 
-export function CatalogoCliente({ heroes, inicial }: {
+export function CatalogoCliente({ heroes, inicial, pagina, anterior, siguiente }: {
   heroes: Heroe[];
+  pagina: number;
+  anterior: boolean;
+  siguiente: boolean;
   inicial: { nombre: string; rol: string };
 }) {
   const [filtros, setFiltros] = useState(inicial);
@@ -25,6 +29,11 @@ export function CatalogoCliente({ heroes, inicial }: {
     window.history.replaceState(null, "", url);
     setFiltros({ nombre, rol });
   }
+  function ruta(numero: number) {
+    const params = new URLSearchParams(serializarFiltros(filtros.nombre, filtros.rol));
+    params.set("pagina", String(numero));
+    return "/catalogo?" + params.toString();
+  }
   return (
     <section aria-label="Héroes del catálogo">
       <label>Buscar héroe por nombre <input type="search" maxLength={120} value={filtros.nombre} onChange={e => cambiar(e.currentTarget.value, filtros.rol)} /></label>
@@ -35,7 +44,11 @@ export function CatalogoCliente({ heroes, inicial }: {
       </select></label>
       <button type="button" onClick={() => cambiar("", "")}>Limpiar filtros</button>
       <p role="status">{visibles.length} de {heroes.length} héroes</p>
-      {visibles.length === 0 ? <p>Sin héroes</p> : <ul>{visibles.map(heroe => <li key={heroe.id}><EnlaceHeroe heroe={heroe} /> · {heroe.rol} · {heroe.coste} créditos</li>)}</ul>}
+      {visibles.length === 0 ? <p>Sin héroes</p> : <div className="catalogo-servicios">{visibles.map(heroe => <article key={heroe.id}><h2><EnlaceHeroe heroe={heroe} /></h2><p>{heroe.rol} · {heroe.coste} créditos</p></article>)}</div>}
+      <nav aria-label="Paginación">
+        {anterior && pagina > 1 && <Link href={ruta(pagina - 1)}>Anterior</Link>}{" "}
+        {siguiente && <Link href={ruta(pagina + 1)}>Siguiente</Link>}
+      </nav>
     </section>
   );
 }

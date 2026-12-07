@@ -24,19 +24,19 @@
   --espacio-8: 4rem;
   --espacio-9: 5rem;
 
-  --radio-sm: 4px;
+  --radio-sm: 6px;
   --radio-md: 8px;
-  --radio-lg: 12px;
+  --radio-lg: 14px;
   --radio-pildora: 999px;
 
   --sombra-elevada: 0 12px 28px #0004;
-  --sombra-dialogo: 0 24px 64px #0008;
+  --sombra-dialogo: 0 30px 100px #0008;
 
   --ancho-maximo: 1440px;
   --margen-pagina: 5%;
 
-  --duracion-rapida: 150ms;
+  --duracion-rapida: 180ms;
   --duracion-media: 250ms;
-  --duracion-lenta: 400ms;
+  --duracion-lenta: 450ms;
   --curva-nexo: cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -1,5 +1,5 @@
 import type { Heroe } from "./tipos";
-import { puntuarEquipo } from "./puntuacion";
+import { puntuarEquipo } from "./puntuacion.ts";
 
 export function resumirEquipo(equipo: Heroe[]) {
   const coste = equipo.reduce((total, heroe) => total + heroe.coste, 0);

@@ -236,10 +236,15 @@ Pendiente: Ejecutar Vitest, editor docente, typecheck/build y navegador. Con cue
 
 ## Módulo 5 · Formularios complejos
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Validar nombre recortado de 3 a 60 caracteres e integrantes de 2 a 4 IDs enteros positivos únicos; leer FormData; integrar React Hook Form, zodResolver, campos dinámicos, reglas de presupuesto/roles y errores de servidor.
+
+Archivo y símbolo: `apps/web/lib/formulario.ts` (equipoSchema, leerFormulario), `apps/web/lib/reglasEquipo.ts` (validarReglasEquipo), `apps/web/components/FormularioEquipo.tsx` (useForm, Controller, zodResolver, envío validado y errores), `apps/web/components/PanelEquipo.tsx`, `apps/web/components/PlanificadorCliente.tsx`, `apps/web/app/formacion/[id]/page.tsx`, `apps/web/package.json` y `tests/dominio/formulario.vitest.test.ts`. El formulario comparte los IDs del Context y el catálogo del planificador, y usa crearEquipo con sesión activa.
+
+Prueba o captura: `node --experimental-strip-types --test /tmp/nexo20/test.mjs` con Node v22.16.0 sobre copia local de validarReglasEquipo: 3 aprobadas, 0 fallidas (presupuesto exacto y rol cubierto, presupuesto excedido y rol faltante, ID desconocido). `npm view zod@3.25.76 version --fetch-retries=0 --fetch-timeout=5000` falló con EAI_AGAIN; Zod no está instalado ni en caché. Se prepararon pruebas Vitest del esquema y FormData, pero no se ejecutaron. No se ejecutaron editor docente, navegador, typecheck/build ni POST real.
+
+Qué aprendí: safeParse permite discriminar éxito y error; getAll conserva todos los integrantes; Controller permite gestionar number[] sin convertirlo a objetos. Se añadieron react-hook-form y @hookform/resolvers al manifiesto de apps/web, sin cambiar Zod 3 existente. Las reglas usan presupuesto y roles de la misión si la respuesta del catálogo los contiene y supera validación; si faltan, se bloquea el guardado hasta obtener datos válidos, sin inventar requisitos. Se conserva status y mensaje de API y limpieza de sesión ante 401. Referencias: https://zod.dev/api, https://developer.mozilla.org/en-US/docs/Web/API/FormData/getAll, https://react-hook-form.com/docs/useform. Commits: `330d9febd4b0cacbef63ed62164584fed03e3e5b` (esquema), `ddc6b95cc4878e136ebc2e7ad3864a671a7b6911` (reglas), `bb117c8fc8d996f3f267940f33c6f6618e210a60` (formulario), `9c59bb9c45c1adbfd189b48eb5b9469ca8423771` (sincronización y bloqueo), `4c381d090a1c3ce10c4916d7621e7cb245bbc213` (pruebas).
+
+Pendiente: Instalar dependencias y generar lockfile de apps/web, ejecutar Vitest, editor docente, typecheck/build y comprobar campos dinámicos, errores, sincronización Context y envío real. Confirmar estructura de misiones en API docente; integrar consulta de misión del paso 22 si no viene en catálogo. Los errores de servidor se muestran globalmente; queda pendiente mapear errores de campos según contrato real.
 
 ## Módulo 5 · APIs type-safe
 

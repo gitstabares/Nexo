@@ -432,3 +432,15 @@ Prueba o captura: cálculo numérico en JavaScript: texto/superficie 14.03, suav
 Qué aprendí: linealizar sRGB antes de ponderar los canales, calcular razón simétrica y redondear solo para presentación; comparar el valor sin redondear para AA según WCAG 2.2. El borde decorativo #304243 no alcanza 3:1 sobre el fondo #0c181a; los campos necesitan un límite identificable cuando ese borde aporta información visual necesaria. Por ello usan --color-borde-fuerte (#6d897a), que supera 3:1 tanto sobre fondo como sobre superficie. El criterio 1.4.11 para componentes no es el umbral 4.5:1 para texto normal. Referencias: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html ; https://www.w3.org/TR/WCAG22/#dfn-relative-luminance ; https://www.w3.org/TR/WCAG22/#non-text-contrast .
 
 Pendiente: ejecutar Comprobar mi código, confirmar nuevo CI y verificar contraste computado en la interfaz real, foco y estados interactivos. Estos pares opacos no certifican toda la accesibilidad de la aplicación.
+
+## Módulo 6 · Tokens en la app Next.js
+
+Requisito: conectar los cuatro CSS compartidos a Next.js y las familias tipográficas mediante next/font sin redefinir colores.
+
+Archivo y símbolo: `apps/web/app/globals.css` (imports primitivos, escalas, semanticos y base; variables de fuente); `apps/web/app/layout.tsx` (DM_Sans, Space_Grotesk, dmSans.variable, spaceGrotesk.variable en html); `apps/web/next.config.ts` (turbopack.root existente apunta a la raíz); `apps/web/app/esqueleto.css` (distribución provisional y controles con tokens); `apps/web/app/page.tsx` (enlace de formación con boton-primario). No existe page.module.css en el árbol revisado. Commit `c61bb9f0a2d24b84fdf364ec6f0e6041e3729c4c`.
+
+Prueba o captura: CI del paso 34, ejecución https://github.com/gitstabares/Nexo/actions/runs/47753938654, confirmó 17 pruebas de contraste y tres jobs aprobados; PR #37 integrado. Compilación del paso 35 pendiente de confirmar en su propio CI; next/font/google descarga las fuentes durante build. No se ha realizado comparación visual con la referencia.
+
+Qué aprendí: CSS global se importa desde RootLayout; las variables de next/font en html se resuelven junto con los tokens compartidos. Se eligieron fuentes variables con subset latin y display swap; Next aloja los archivos en el propio despliegue. Se conserva la configuración Turbopack y se eliminan respaldos de colores duplicados del esqueleto, manteniendo controles legibles en fondo oscuro. Referencias consultadas: https://nextjs.org/docs/app/getting-started/fonts y https://nextjs.org/docs/app/getting-started/css .
+
+Pendiente: editor docente, confirmar npm run build de apps/web en CI, revisar fuentes computadas, fondo #0c181a y botón #c9ee85 (dorado en formación si usa boton-primario), comparar referencia en navegador y revisar licencia de fuentes para cualquier redistribución externa. El esqueleto conserva distribución provisional hasta la migración de componentes.

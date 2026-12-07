@@ -31,6 +31,25 @@ describe("servicios v2", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status })));
     await expect(crearEquipo("token-ficticio", { nombre: "Prueba", integrantes: [37] })).rejects.toMatchObject({ status, message: `Error HTTP ${status}` });
   });
+  it.each([
+    { error: { mensaje: "Equipo inválido" } },
+    { mensaje: "Equipo inválido" },
+  ])("conserva mensaje de la API: %j", async cuerpo => {
+    for (const solicitar of [
+      () => obtenerHeroes(1),
+      () => obtenerHeroe(37),
+      () => crearEquipo("token-ficticio", { nombre: "Prueba", integrantes: [37] }),
+    ]) {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(cuerpo, { status: 400 })));
+      const peticion = solicitar();
+      await expect(peticion).rejects.toBeInstanceOf(Error);
+      await expect(peticion).rejects.toMatchObject({ status: 400, message: "Equipo inválido", mensaje: "Equipo inválido" });
+    }
+  });
+  it("mantiene status cuando el cuerpo no es JSON", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("Servicio caído", { status: 503 })));
+    await expect(obtenerHeroe(37)).rejects.toMatchObject({ status: 503, message: "Error HTTP 503" });
+  });
   it("propaga el error de red", async () => {
     const error = new TypeError("sin red");
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(error));

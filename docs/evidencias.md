@@ -88,10 +88,15 @@ Pendiente: Ejecutar `npm run dev`, abrir Network con caché desactivada, comprob
 
 ## Módulo 3 · Funciones síncronas y asíncronas
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Implementar puntuación síncrona, carga asíncrona con Promise.all, AbortController, gestión de errores y reintento; demostrar una petición cancelada.
+
+Archivo y símbolo: `packages/dominio/cargar.ts` (`cargarJSON`), `packages/dominio/puntuacion.ts` (`puntuarEquipo`), `packages/dominio/resumir.ts` (`resumirEquipo`), `labs/vite/src/App.tsx` (efecto de carga, `peticionActual`, `cancelarCarga` y reintento), `labs/vite/public/reglas-practica.json` y `tests/dominio/cargar.test.mjs`. La interfaz muestra potencia, objetivo de práctica, botón Cancelar carga y alerta con Reintentar. Se mantiene la validación del catálogo con Zod.
+
+Prueba o captura: En una copia local de los módulos y las pruebas, `node --experimental-strip-types --test tests/dominio/cargar.test.mjs` con Node v22.16.0 dio 5 aprobadas y 0 fallidas: JSON 200, rechazo 404, identidad de AbortSignal, cancelación HTTP real y puntuación. La cuarta prueba abrió un servidor HTTP local, esperó a recibir la petición y ejecutó `abort()`; se comprobó el rechazo `AbortError`. `tsc --noEmit --strict --target ES2020 packages/dominio/cargar.ts packages/dominio/puntuacion.ts` con TypeScript 5.8.3 terminó sin errores. El editor docente y la interfaz completa no se ejecutaron; Git no pudo resolver github.com en el entorno local.
+
+Qué aprendí: La puntuación es una función síncrona pura; fetch es asíncrona y el genérico de cargarJSON no valida datos. Promise.all coordina dos peticiones concurrentes y se usa una señal compartida para cancelarlas. Se abortan peticiones pendientes al desmontar, reintentar o fallar una carga. Se eligió un objetivo local de práctica de 200 puntos, no una misión de la API docente, y se conserva la carga dinámica del módulo de misiones. Commits: `41e1a7dee4d0262320169432c93a5d79216cd159` (carga), `99f1cf8b68577023658e76bf6956f368a1a4bf05` (puntuación), `1ef1f31c2512aefb993508802539db8907e77c09` (pruebas), `8e0288a25fd2dccc8ed9e072ec76fa7127d28cdc` (integración), `201326671b84479edd7c08e66dd926183fcddd31` (compatibilidad de imports) y `2c7553926e35290ca2ed15fab46d49e854565103` (evitar cálculo duplicado).
+
+Pendiente: Ejecutar `npm run dev`, ralentizar la red desde Network, cancelar una carga y comprobar la alerta y el reintento; ejecutar `npm run typecheck` y `npm run build` del proyecto completo. Registrar los resultados reales.
 
 ## Módulo 4 · Hooks desde cero
 

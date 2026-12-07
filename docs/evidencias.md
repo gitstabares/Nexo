@@ -160,10 +160,15 @@ Pendiente: Ejecutar `npm install` para regenerar y guardar package-lock.json ant
 
 ## Módulo 3 · Testing frontend
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: Comprobar el contrato del reducer, incluyendo añadir, retirar, vaciar, duplicados, límite e inmutabilidad; preparar pruebas de componentes y recorrido E2E con autorización negativa.
+
+Archivo y símbolo: `tests/equipo.contrato.ts` (`probarReducer`), `tests/equipo.test.ts` (Vitest contra equipoReducer y seis variantes defectuosas), `tests/ui/estadoCatalogo.vitest.test.tsx` (carga, error, reintento, vacío y selección), `vitest.config.ts` (incluye equipo.test.ts) y `tests/e2e/recorrido.spec.ts` (recorrido existente de sesión, creación, persistencia, edición y eliminación; nuevo caso sin sesión). No se modifica la interfaz de producción.
+
+Prueba o captura: Se ejecutaron siete comprobaciones equivalentes con node:test sobre una copia local del contrato y del reducer real, con Node v22.16.0: 7 aprobadas, 0 fallidas (correcto, duplicados, quinto, mutación, retirada, vaciado y excepción). `tsc --noEmit --strict --target ES2020 tests/equipo.contrato.ts packages/dominio/equipoReducer.ts` terminó sin errores con TypeScript 5.8.3. En un directorio de prueba con el mismo script, npm test falló con `vitest: not found`; npm view vitest version falló con EAI_AGAIN. No se ejecutaron Vitest, editor docente ni Playwright. El E2E de sesión requiere la aplicación Next.js y la API v2 de pasos posteriores.
+
+Qué aprendí: Una prueba útil verifica resultados y ausencia de mutación mediante una copia previa; variantes deliberadamente defectuosas comprueban la capacidad de detectar fallos. Se usa un adaptador de acciones para respetar el contrato amplio del editor sin cambiar el reducer real. Se conservó el recorrido docente existente y se añadió una prueba de acceso sin sesión independiente de credenciales; no demuestra autorización del servidor por sí sola. Referencia: https://vitest.dev/guide/. Commits: `eae9a72552939884aa280646e7882b24ef19c8d1` (contrato), `782025f170f82085bf23bd011063770727d649f8` (Vitest), `cf7defdc1b397f056d4361116a97e77e21080dbe` (UI), `29e064de33893375d8fe556fe2607ab85c567a09` (configuración), `25e56b270859b419bbc6bb1e5736060219e20750` (E2E negativo).
+
+Pendiente: Ejecutar npm test con dependencias instaladas, editor docente, typecheck y build. Ejecutar Playwright contra la app Next.js cuando existan sesión y equipos de API v2, con cuenta de prueba propia y sin guardar secretos; verificar también rechazo de operaciones no autorizadas en servidor.
 
 ## Módulo 4 · Meta-frameworks
 

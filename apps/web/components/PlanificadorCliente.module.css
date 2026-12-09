@@ -1,3 +1,6 @@
 .columnas { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--espacio-6); align-items: start; }
 .catalogo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--espacio-4); }
 @media (max-width: 900px) { .columnas { grid-template-columns: minmax(0, 1fr); } }
+
+.filtros { display:flex; flex-wrap:wrap; gap:var(--espacio-3); margin-block:var(--espacio-4); }
+.filtros label { display:grid; gap:var(--espacio-1); min-width:0; }

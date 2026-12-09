@@ -1,1 +1,8 @@
 .panel { min-width: 0; background: var(--color-superficie-elevada); border: 1px solid var(--color-borde); border-radius: var(--radio-lg); padding: var(--espacio-4); box-shadow: var(--sombra-elevada); }
+
+.integrantes { padding:0; list-style:none; display:grid; gap:var(--espacio-2); }
+.integrantes li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--espacio-2); align-items:center; }
+.cifras { display:grid; gap:var(--espacio-2); }
+.cifras dt { color:var(--color-texto-suave); }
+.cifras dd { margin:0; font-size:var(--texto-lg); font-weight:700; }
+.peligro { color:var(--color-texto-peligro); }

@@ -21,7 +21,7 @@ export default function Campana() {
         <p>Recluta hasta cuatro héroes, combina sus habilidades y prepara un equipo para las misiones disponibles.</p>
         <a className="boton-primario" href="#misiones">Explorar misiones</a>
       </div>
-      <div className={styles.ciudad} aria-hidden="true"><span>NEXO</span><span>SECTOR 07 · CENTRAL DE OPERACIONES</span></div>
+      <div className={styles.ciudad} aria-hidden="true" />
     </section>
     <section id="misiones" className={styles.misiones} aria-labelledby="titulo-misiones">
       <p className="kicker">Campaña · Operaciones</p>

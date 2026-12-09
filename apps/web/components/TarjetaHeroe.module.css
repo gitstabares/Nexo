@@ -73,3 +73,15 @@
     transform: none;
   }
 }
+
+.visual { position:relative; display:block; background:var(--color-fondo-profundo); color:var(--color-texto); }
+.badge,.expediente { position:absolute; padding:var(--espacio-1) var(--espacio-2); background:var(--color-fondo); border-radius:var(--radio-md); font-size:var(--texto-xs); }
+.badge { top:var(--espacio-2); left:var(--espacio-2); }
+.expediente { bottom:var(--espacio-2); right:var(--espacio-2); }
+.identidad { display:flex; justify-content:space-between; align-items:start; gap:var(--espacio-2); }
+.precio { font-size:var(--texto-xs); text-align:right; }
+.precio b { display:block; color:var(--color-acento); font-size:var(--texto-lg); }
+.medidas { display:grid; gap:var(--espacio-2); margin-bottom:var(--espacio-4); font-size:var(--texto-sm); }
+.medidas span { display:flex; justify-content:space-between; }
+.medidas meter { width:100%; accent-color:var(--color-acento); }
+.cuerpo button { width:100%; }

@@ -15,8 +15,8 @@ async function Escenario({ id }: { id: number }) {
   const heroes = validarCatalogo(datos);
   return <>
     <header className={styles.briefing}>
-      <div><p className="kicker">Cuartel de operaciones · Misión {id}</p><h1>{mision.nombre}</h1></div>
-      <dl className={styles.cifras}><div><dt>Presupuesto</dt><dd>{mision.presupuesto} créditos</dd></div><div><dt>Objetivo</dt><dd>{mision.objetivo}</dd></div><div><dt>Roles requeridos</dt><dd>{mision.rolesRequeridos.join(" · ") || "Sin requisitos específicos"}</dd></div></dl>
+      <div><p className="kicker">PREPARACIÓN DEL ESCUADRÓN</p><h1>{mision.nombre}</h1></div>
+      <p>Recluta tus unidades. Equilibra los roles. Prepara la operación.</p><details><summary>Objetivo y condiciones ↗</summary><dl className={styles.cifras}><div><dt>Presupuesto</dt><dd>{mision.presupuesto} créditos</dd></div><div><dt>Objetivo</dt><dd>{mision.objetivo}</dd></div><div><dt>Roles requeridos</dt><dd>{mision.rolesRequeridos.join(" · ") || "Sin requisitos específicos"}</dd></div></dl></details>
     </header>
     <PlanificadorCliente key={id} mision={mision} heroes={heroes} />
   </>;

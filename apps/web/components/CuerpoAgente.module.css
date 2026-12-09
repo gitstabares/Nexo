@@ -1,0 +1,4 @@
+.cuerpo,.retrato { background-repeat:no-repeat; width:100%; }
+.cuerpo { aspect-ratio:2/3; }
+.retrato { aspect-ratio:1; width:3rem; flex:none; border-radius:var(--radio-md); }
+.ausente { padding:var(--espacio-4); color:var(--color-texto-suave); }

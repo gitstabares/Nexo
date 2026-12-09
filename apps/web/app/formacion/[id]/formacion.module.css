@@ -1,0 +1,5 @@
+.briefing { display:grid; gap:var(--espacio-5); margin-block:var(--espacio-5); padding:var(--espacio-5); background:var(--color-superficie); border:1px solid var(--color-borde); border-radius:var(--radio-lg); }
+.briefing h1 { font-size:var(--texto-titulo); margin:0; }
+.cifras { display:flex; flex-wrap:wrap; gap:var(--espacio-6); margin:0; }
+.cifras dt { color:var(--color-texto-suave); font-size:var(--texto-sm); }
+.cifras dd { margin:0; font-weight:700; }

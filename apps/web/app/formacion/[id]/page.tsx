@@ -1,32 +1,33 @@
 import Link from "next/link";
 import { PlanificadorCliente } from "../../../components/PlanificadorCliente";
-import { DetalleMision } from "../../../components/DetalleMision";
-import { Suspense } from "react";
+import { cargarCatalogoServidor } from "../../../lib/catalogoServidor";
+import { API_NEXO } from "../../../lib/config";
+import { leerMisiones } from "../../../lib/misiones";
+import { validarCatalogo } from "../../../../../packages/dominio/catalogo";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import styles from "./formacion.module.css";
 
-type Props = {
-  params: Promise<{ id: string }>;
-};
+async function Escenario({ id }: { id: number }) {
+  const datos = await cargarCatalogoServidor(API_NEXO);
+  const mision = leerMisiones(datos).find(item => item.id === id);
+  if (!mision) notFound();
+  const heroes = validarCatalogo(datos);
+  return <>
+    <header className={styles.briefing}>
+      <div><p className="kicker">Cuartel de operaciones · Misión {id}</p><h1>{mision.nombre}</h1></div>
+      <dl className={styles.cifras}><div><dt>Presupuesto</dt><dd>{mision.presupuesto} créditos</dd></div><div><dt>Objetivo</dt><dd>{mision.objetivo}</dd></div><div><dt>Roles requeridos</dt><dd>{mision.rolesRequeridos.join(" · ") || "Sin requisitos específicos"}</dd></div></dl>
+    </header>
+    <PlanificadorCliente key={id} mision={mision} heroes={heroes} />
+  </>;
+}
 
-// Formación de un equipo para una misión. La clase tema-formacion cambia el acento a
-// dorado en todo lo que está dentro (paso 31), sin estilos nuevos en los componentes.
-export default async function Formacion({ params }: Props) {
+export default async function Formacion({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const misionId = Number(id);
-  if (!/^\d+$/.test(id) || !Number.isSafeInteger(misionId) || misionId <= 0) notFound();
-  return (
-    <main className="pagina tema-formacion">
-      <Link href="/">← Volver a la campaña</Link>
-      <p className="kicker">Cuartel de operaciones</p>
-      <h1>Formación · misión {id}</h1>
-      <Suspense fallback={<p role="status">Cargando misión…</p>}>
-        <DetalleMision id={misionId} />
-      </Suspense>
-      <div>
-        <section aria-label="Héroes disponibles">
-          <PlanificadorCliente misionId={misionId} />
-        </section>
-      </div>
-    </main>
-  );
+  const numero = Number(id);
+  if (!/^\d+$/.test(id) || !Number.isSafeInteger(numero) || numero <= 0) notFound();
+  return <main className="pagina tema-formacion">
+    <Link href="/">← Volver a la campaña</Link>
+    <Suspense fallback={<p role="status">Cargando formación…</p>}><Escenario id={numero} /></Suspense>
+  </main>;
 }

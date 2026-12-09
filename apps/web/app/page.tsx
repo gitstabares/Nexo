@@ -5,12 +5,11 @@ import { MisionesCampana } from "../components/MisionesCampana";
 import styles from "./campana.module.css";
 
 async function Operaciones() {
-  try {
-    const misiones = await cargarMisiones();
-    return <MisionesCampana misiones={misiones} />;
-  } catch {
+  const misiones = await cargarMisiones().catch(() => null);
+  if (misiones === null) {
     return <div className="superficie" role="status">No se pudieron consultar las misiones. <Link href="/">Volver a consultar</Link> o <Link href="/catalogo">explorar el catálogo</Link>.</div>;
   }
+  return <MisionesCampana misiones={misiones} />;
 }
 
 export default function Campana() {

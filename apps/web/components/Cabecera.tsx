@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState, useRef } from "react";
 import { cerrarSesion } from "../lib/autenticacion";
 import { usePathname } from "next/navigation";
+import { useEquipo } from "../context/equipo";
 import { useSesion } from "../context/sesion";
 
 const enlaces = [
@@ -16,6 +17,7 @@ const enlaces = [
 
 export function Cabecera() {
   const ruta = usePathname();
+  const { ids } = useEquipo();
   const { sesion, limpiarSesion, avisoSesion } = useSesion();
   const [saliendo, setSaliendo] = useState(false);
   const [error, setError] = useState("");
@@ -42,10 +44,13 @@ export function Cabecera() {
   return (
     <header className={styles.cabecera}>
       <Link href="/" className={styles.marca}>
-        NEXO
+        NEXO<span className={styles.submarca}>OPERATIONS NETWORK</span>
       </Link>
       <nav aria-label="Principal">
-        {enlaces.map((enlace) => (
+        <Link href="/" aria-current={actual("/")}>Campaña</Link>
+        <Link href={ruta.startsWith("/formacion/") ? ruta : "/formacion/1"} aria-current={ruta.startsWith("/formacion/") ? "page" : undefined}>Sala de mando <b>{ids.length}</b></Link>
+        <a href="https://frontend-ucaldas-yanethm.fly.dev/modulo-6/reto-nexo">El reto ↗</a>
+        {enlaces.filter(e => e.href !== "/").map((enlace) => (
           <Link key={enlace.href} href={enlace.href} aria-current={actual(enlace.href)}>
             {enlace.texto}
           </Link>
@@ -56,6 +61,7 @@ export function Cabecera() {
           </Link>
         )}
       </nav>
+      <span className={styles.estado}>CENTRAL NEXO</span>
       {sesion ? (
         <div className={styles.sesion}>
           <span>{sesion.usuario.usuario}</span>

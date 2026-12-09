@@ -4,3 +4,6 @@
 .cabecera nav a[aria-current="page"] { color: var(--color-acento); text-decoration: underline; text-underline-offset: var(--espacio-1); }
 .marca { font-family: var(--fuente-titulo); font-size: var(--texto-lg); font-weight: 700; letter-spacing: var(--interletra-titulo); }
 .sesion { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espacio-4); }
+
+.submarca { display:block; font-family:var(--fuente-texto); font-size:var(--texto-xs); letter-spacing:var(--interletra-etiqueta); color:var(--color-texto-suave); }
+.estado { color:var(--color-acento); font-size:var(--texto-xs); letter-spacing:var(--interletra-etiqueta); }

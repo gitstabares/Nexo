@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./Formularios.module.css";
 import { useEffect, useState, useRef } from "react";
 import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -98,7 +99,7 @@ function Gestor({ token, titulo, operaciones, ejemplo }: { token: string; titulo
     }, true);
   }
 
-  return <section aria-label={titulo}>
+  return <section className={`${styles.formulario} ${styles.recurso} superficie`} aria-label={titulo}>
     <h2>{titulo}</h2>
     <button type="button" disabled={ocupado || cargando} onClick={() => { setError(""); setCargando(true); setIntento(n => n + 1); }}>Reconsultar</button>
     {cargando && <p role="status">Cargando…</p>}
@@ -113,7 +114,7 @@ function Gestor({ token, titulo, operaciones, ejemplo }: { token: string; titulo
         if (window.confirm("¿Eliminar este recurso?")) void ejecutar(async () => { await operaciones.eliminar(token, item.id); setId(null); }, true);
       }}>Eliminar</button>
     </li>)}</ul>
-    {detalle !== null && <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{JSON.stringify(detalle, null, 2)}</pre>}
+    {detalle !== null && <pre>{JSON.stringify(detalle, null, 2)}</pre>}
     <form onSubmit={guardar}>
       <fieldset disabled={ocupado || cargando}>
         <legend>Escritura REST · {titulo}</legend>
@@ -124,7 +125,7 @@ function Gestor({ token, titulo, operaciones, ejemplo }: { token: string; titulo
           <option value="">Selecciona</option>{lista.map(item => <option key={item.id} value={item.id}>{item.id}</option>)}
         </select></label>}
         <label>Datos JSON <textarea rows={5} required value={texto} onChange={e => setTexto(e.currentTarget.value)} /></label>
-        <button type="submit">{ocupado ? "Procesando…" : modo === "POST" ? "Crear" : "Guardar cambios"}</button>
+        <button className="boton-primario" type="submit">{ocupado ? "Procesando…" : modo === "POST" ? "Crear" : "Guardar cambios"}</button>
       </fieldset>
     </form>
   </section>;

@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./Formularios.module.css";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { z } from "zod";
@@ -66,13 +67,13 @@ function Asignador({ token, misionId, revision }: { token: string; misionId: num
       setListaValida(false);
     } finally { bloqueo.current = false; setOcupado(false); }
   }
-  return <section aria-label="Asignaciones de la misión">
+  return <section className={styles.formulario} aria-label="Asignaciones de la misión">
     <h2>Asignar equipo</h2>
     <label>Equipo guardado <select value={seleccion} onChange={e => setSeleccion(e.currentTarget.value)} disabled={ocupado || cargando}>
       <option value="">Selecciona un equipo</option>
       {equipos.map(e => <option key={e.id} value={String(e.id)}>{e.nombre}</option>)}
     </select></label>
-    <button type="button" onClick={asignar} disabled={ocupado || cargando || !listaValida || !equipos.some(e => String(e.id) === seleccion) || asignaciones.some(a => a.equipoId === Number(seleccion) && a.misionId === misionId)}>{ocupado ? "Asignando…" : "Asignar"}</button>
+    <button className="boton-primario" type="button" onClick={asignar} disabled={ocupado || cargando || !listaValida || !equipos.some(e => String(e.id) === seleccion) || asignaciones.some(a => a.equipoId === Number(seleccion) && a.misionId === misionId)}>{ocupado ? "Asignando…" : "Asignar"}</button>
     <button type="button" disabled={ocupado || cargando} onClick={recargar}>Reconsultar / Reintentar</button>
     {cargando && <p role="status">Cargando asignaciones…</p>}
     {error && <p role="alert">{error}</p>}

@@ -1,3 +1,4 @@
+import styles from "./Pendiente.module.css";
 import type { ReactNode } from "react";
 
 type Props = {
@@ -11,7 +12,7 @@ type Props = {
 // debe quedar ninguno.
 export function Pendiente({ pasos, titulo, children }: Props) {
   return (
-    <div className="pendiente" role="note">
+    <div className={styles.pendiente} role="note">
       <strong>
         {pasos.length === 1 ? "Paso" : "Pasos"} {pasos.join(", ")} · {titulo}
       </strong>

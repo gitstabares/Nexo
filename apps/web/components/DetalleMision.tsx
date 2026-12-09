@@ -13,7 +13,7 @@ export async function DetalleMision({ id }: { id: number }) {
   const datos: unknown = await consultarMision(id);
   if (datos === null) notFound();
   const mision = esquema.parse(datos);
-  return <section aria-label="Detalle de misión">
+  return <section className="superficie" aria-label="Detalle de misión">
     <h2>{mision.nombre}</h2>
     <p>Lugar: {mision.lugar.nombre}</p>
     <h3>Héroes de los roles requeridos</h3>

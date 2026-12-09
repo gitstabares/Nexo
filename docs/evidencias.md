@@ -444,3 +444,15 @@ Prueba o captura: CI del paso 34, ejecución https://github.com/gitstabares/Nexo
 Qué aprendí: CSS global se importa desde RootLayout; las variables de next/font en html se resuelven junto con los tokens compartidos. Se eligieron fuentes variables con subset latin y display swap; Next aloja los archivos en el propio despliegue. Se conserva la configuración Turbopack y se eliminan respaldos de colores duplicados del esqueleto, manteniendo controles legibles en fondo oscuro. Referencias consultadas: https://nextjs.org/docs/app/getting-started/fonts y https://nextjs.org/docs/app/getting-started/css .
 
 Pendiente: editor docente, confirmar npm run build de apps/web en CI, revisar fuentes computadas, fondo #0c181a y botón #c9ee85 (dorado en formación si usa boton-primario), comparar referencia en navegador y revisar licencia de fuentes para cualquier redistribución externa. El esqueleto conserva distribución provisional hasta la migración de componentes.
+
+## Módulo 6 · Componentes que solo usan tokens
+
+Requisito: CSS Modules con colores, tipografía, espacios, sombras y transiciones mediante tokens; selección, tema de formación y movimiento reducido.
+
+Archivo y símbolo: `apps/web/components/TarjetaHeroe.module.css` (tarjeta, seleccionada, cuerpo, rol, nombre y estadisticas), `TarjetaHeroe.tsx` (TarjetaHeroe, useEquipo, EnlaceHeroe, RetratoHeroe). CatalogoCliente y PlanificadorCliente reutilizan la tarjeta. Cabecera, Pendiente, PanelEquipo y formularios también se migraron a módulos CSS; estructura.css conserva reglas comunes de página y controles en lugar de esqueleto.css. Commit de integración `b3f73b44530bc7ab3ac94ec07148122f8d289270`.
+
+Prueba o captura: verificación estática de los módulos contra los tokens existentes; la tarjeta corregida se recuperó de GitHub y contiene 28 referencias var() válidas, sin hexadecimales ni referencias directas a primitivos. CI del paso 35 aprobado (https://github.com/gitstabares/Nexo/actions/runs/47754187246), PR #38 integrado. Nuevo CI y captura comparativa con la referencia pendientes.
+
+Qué aprendí: CSS Modules aíslan clases mientras las propiedades personalizadas se heredan. La corrección manual aportada por el usuario establece superficie activa en selección, borde de acento, padding espacio-5, rol texto-suave y margen del nombre espacio-1/0/espacio-4. Se eliminó una declaración duplicada y se conservaron los estilos de estadísticas, enlace y hover seleccionado para no perder funcionalidad. Commit `7da57a28c8789ead7dff3b89eedbe7321fab48df`. La clase tema-formacion cambia el acento a dorado sin reglas específicas por tarjeta; prefers-reduced-motion anula la traslación y base.css desactiva las transiciones. Referencia: https://nextjs.org/docs/app/getting-started/css#css-modules .
+
+Pendiente: confirmar editor docente, CI, reclutamiento y retirada de hasta cuatro héroes, navegación a expediente, hover, selección, tema dorado y movimiento reducido en navegador; obtener capturas reales junto a la referencia. No se afirma que se haya probado visualmente.

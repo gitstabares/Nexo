@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./PanelEquipo.module.css";
 import { useEquipo } from "../context/equipo";
 import { useState } from "react";
 import { AsignarEquipo } from "./AsignarEquipo";
@@ -17,7 +18,7 @@ export function PanelEquipo({ misionId, heroes, mision }: Props) {
   const { ids } = useEquipo();
   const [revision, setRevision] = useState(0);
   return (
-    <aside className="panel-equipo" aria-label="Tu equipo">
+    <aside className={styles.panel} aria-label="Tu equipo">
       <p className="kicker">Misión {misionId} · {ids.length} de 4 héroes</p>
       {mision && <p>Presupuesto: {mision.presupuesto} · Roles: {mision.rolesRequeridos.join(", ")}</p>}
       <FormularioEquipo heroes={heroes} mision={mision} onGuardado={() => setRevision(n => n + 1)} />

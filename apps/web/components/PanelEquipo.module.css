@@ -8,3 +8,8 @@
 .peligro { color:var(--color-texto-peligro); }
 
 @media(min-width:901px) { .panel { position:sticky; top:var(--espacio-4); max-height:calc(100dvh - var(--espacio-6)); overflow:auto; } }
+
+.cabecera { display:flex; flex-wrap:wrap; align-items:center; gap:var(--espacio-3); justify-content:space-between; }
+.panel progress { display:block; width:100%; accent-color:var(--color-acento); margin-block:var(--espacio-2); }
+.requisitos { list-style:none; padding:0; display:grid; gap:var(--espacio-2); }
+.panel details { margin-block:var(--espacio-4); }

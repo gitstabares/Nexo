@@ -76,7 +76,7 @@ export default function Coordinacion() {
       const respuesta = await fetch(apiBase() + "/misiones", {
         method: "POST",
         cache: "no-store",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${sesion.token}` },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${sesion?.token}` },
         body: JSON.stringify({
           nombre: nombre.trim(),
           lugar,

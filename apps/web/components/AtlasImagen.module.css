@@ -1,0 +1,6 @@
+.marco { position:relative; overflow:hidden; width:100%; }
+.atlas { position:absolute; }
+.imagen { object-fit:fill; }
+.cuerpo { aspect-ratio:2/3; }
+.retrato { width:3rem; aspect-ratio:1; flex:none; border-radius:var(--radio-md); }
+.escenario { aspect-ratio: 16/9; }

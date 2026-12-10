@@ -13,7 +13,7 @@ async function Operaciones() {
 export default function Campana() {
   return <main id="inicio">
     <section className={styles.portada} aria-labelledby="titulo-portada">
-      <Image src={recursos + "/guardianes.png"} alt="Tres guardianes de Ciudad Nexo en una azotea al anochecer" fill sizes="100vw" preload unoptimized className={styles.imagen} />
+      <Image src={recursos + "/guardianes.png"} alt="Tres guardianes de Ciudad Nexo en una azotea al anochecer" fill sizes="100vw" preload className={styles.imagen} />
       <div className={styles.contenido}>
         <p className="kicker">CIUDAD NEXO / SECTOR 07</p>
         <h1 id="titulo-portada">El mañana<br />necesita<br /><em>un equipo.</em></h1>

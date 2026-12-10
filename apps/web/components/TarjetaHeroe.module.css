@@ -85,3 +85,10 @@
 .medidas span { display:flex; justify-content:space-between; }
 .medidas meter { width:100%; accent-color:var(--color-acento); }
 .cuerpo button { width:100%; }
+
+.tarjeta { display:flex; flex-direction:column; min-width:0; }
+.cuerpo { display:flex; flex-direction:column; flex:1; }
+.cuerpo button { margin-top:auto; }
+.visual:focus-visible { outline-offset:calc(-1 * var(--espacio-1)); }
+.nombre a { text-decoration:none; }
+.nombre a:hover { color:var(--color-acento); }

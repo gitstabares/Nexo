@@ -48,8 +48,7 @@ export function Cabecera() {
       </Link>
       <nav aria-label="Principal">
         <Link href="/" aria-current={actual("/")}>Campaña</Link>
-        <Link href={ruta.startsWith("/formacion/") ? ruta : "/formacion/1"} aria-current={ruta.startsWith("/formacion/") ? "page" : undefined}>Sala de mando <b>{ids.length}</b></Link>
-        <a href="https://frontend-ucaldas-yanethm.fly.dev/modulo-6/reto-nexo">El reto ↗</a>
+        <Link href={ruta.startsWith("/formacion/") ? ruta : "/formacion/1"} aria-current={ruta.startsWith("/formacion/") ? "page" : undefined}>Sala de mando <b className={styles.contador} aria-label={`${ids.length} agentes reclutados`}>{ids.length}</b></Link>
         {enlaces.filter(e => e.href !== "/").map((enlace) => (
           <Link key={enlace.href} href={enlace.href} aria-current={actual(enlace.href)}>
             {enlace.texto}

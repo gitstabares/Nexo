@@ -13,3 +13,9 @@ const misiones: Record<string,[string,string]> = {
   "Protocolo amanecer":["Crítico","Localiza la fuente de la señal y recupera el enlace."]
 };
 export function fichaMision(nombre: string) { return misiones[nombre]; }
+
+/** El HTML identifica los escenarios 1 a 6; disposición provisional 3 × 2. */
+export function escenarioMision(nombre: string) {
+  const indice = Object.keys(misiones).indexOf(nombre);
+  return indice < 0 ? undefined : { columna: indice % 3, fila: Math.floor(indice / 3), columnas: 3, filas: 2 };
+}

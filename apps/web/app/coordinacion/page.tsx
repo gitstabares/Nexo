@@ -52,7 +52,7 @@ export default function Coordinacion() {
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${sesion.token}` },
         body: JSON.stringify({ nombre: nombre.trim(), lugar, presupuesto: presupuestoNumero, objetivo: objetivoNumero, rolesRequeridos: roles }),
       });
-      let cuerpo: any = null;
+      let cuerpo: { error?: { mensaje?: unknown }; mensaje?: unknown; mision?: MisionCreada; data?: MisionCreada; id?: number; nombre?: string } | null = null;
       try { cuerpo = await respuesta.json(); } catch { /* respuestas sin JSON */ }
       if (!respuesta.ok) {
         const mensaje = cuerpo?.error?.mensaje ?? cuerpo?.mensaje ?? (respuesta.status === 403 ? "No tienes permiso para publicar misiones." : respuesta.status === 400 ? "Revisa los datos del formulario." : `No se pudo publicar la misión (HTTP ${respuesta.status}).`);

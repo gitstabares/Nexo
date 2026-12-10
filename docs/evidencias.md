@@ -238,6 +238,19 @@ Qué aprendí: El token se mantiene en Context exclusivamente en memoria; al rec
 
 Pendiente: Ejecutar Vitest, editor docente, typecheck/build y navegador. Con cuenta de prueba propia, comprobar GET /equipos con token válido, POST /auth/logout y nuevo GET /equipos con el mismo token revocado (esperado 401); no registrar token ni clave en evidencias. Verificar fallo de red al salir y permisos de coordinación reales.
 
+
+### Publicación de misiones desde coordinación
+
+Requisito: Permitir al usuario autenticado con rol coordinador publicar una misión desde una interfaz con nombre, lugar, presupuesto de 1 a 1000, objetivo de potencia de 1 a 400 y roles requeridos sin duplicar; enviar POST /misiones con el token Bearer.
+
+Archivo y símbolo: `apps/web/app/coordinacion/page.tsx` (formulario, validación cliente, alternancia de roles y solicitud autenticada), `apps/web/app/coordinacion/page.module.css` (estilos con tokens).
+
+Prueba o captura: revisión estática del formulario y del request: incluye Authorization Bearer desde el contexto de sesión, cuerpo JSON con nombre, lugar, presupuesto, objetivo y rolesRequeridos, controles de rango, feedback de publicación y manejo de error HTTP/red. No se ejecutaron build, pruebas automatizadas, navegador ni POST real a la API. El listado de lugares está limitado provisionalmente a Puerto Cristal, único valor confirmado por la referencia visual.
+
+Qué aprendí: La protección de ruta por rol se mantiene y la API debe aplicar autorización también en servidor. El formulario transforma los valores numéricos de input a enteros antes de enviar y mantiene la selección de roles como array sin entradas repetidas.
+
+Pendiente: confirmar el contrato real de creación y el catálogo de lugares de la API; ejecutar typecheck/build, comprobar respuestas 201/400/401/403, captura visual y envío real con una cuenta coordinadora de prueba sin guardar credenciales ni token en evidencias.
+
 ## Módulo 5 · Formularios complejos
 
 Requisito: Validar nombre recortado de 3 a 60 caracteres e integrantes de 2 a 4 IDs enteros positivos únicos; leer FormData; integrar React Hook Form, zodResolver, campos dinámicos, reglas de presupuesto/roles y errores de servidor.
